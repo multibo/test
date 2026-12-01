@@ -1,0 +1,3488 @@
+<!doctype html>
+<html lang="en" data-design="ios-inspired">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="PropertyOS" />
+    <title>PropertyOS</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=a2968c80" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=814aed57" />
+    <meta name="application-name" content="PropertyOS" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <script src="theme.js"></script>
+    <script src="intro.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    ></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body data-sub="0">
+    <a class="skip-to-content" href="#content">Skip to main content</a>
+    <div class="launch" id="launch" aria-hidden="true">
+      <video
+        class="launch-video"
+        id="launchCustomVideo"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      ></video>
+      <audio id="launchCustomSound" preload="none" loop></audio>
+      <div class="launch-inner">
+        <span class="apple-tile"><i class="apple-mark"></i></span>
+        <div class="launch-word">Property<span class="os">OS</span></div>
+        <p class="launch-sub">Your space. Your system. Your workflow.</p>
+      </div>
+    </div>
+
+    <div class="system-bar" role="banner" aria-label="PropertyOS system bar">
+      <div class="system-left">
+        <div class="system-brand">
+          <span class="apple-tile" aria-hidden="true"><i class="apple-mark"></i></span
+          ><span class="brand-word">PropertyOS</span
+          ><span class="brand-co">Property management</span>
+        </div>
+        <span class="system-divider" aria-hidden="true"></span>
+        <span class="system-workspace" id="systemWorkspace">Lotus Property Group</span>
+      </div>
+      <div class="system-right">
+        <span class="system-live"
+          ><span class="system-dot" aria-hidden="true"></span>Workspace ready</span
+        >
+        <span class="system-divider" aria-hidden="true"></span>
+        <span class="system-date" id="systemDate"></span>
+        <span class="system-clock" id="systemClock" aria-label="Local time"></span>
+        <button
+          type="button"
+          class="system-icon system-command-trigger"
+          id="commandPaletteTrigger"
+          aria-label="Open command palette"
+          title="Search pages and actions (Ctrl or Command + K)"
+        >
+          <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+        </button>
+        <button
+          type="button"
+          class="system-icon os-window-manager-trigger"
+          id="windowManagerTrigger"
+          aria-label="Open window manager"
+          title="Open modules in floating windows"
+        >
+          <span aria-hidden="true">▱</span><span>Windows</span>
+        </button>
+        <button
+          type="button"
+          class="system-icon"
+          data-action="quick-theme"
+          aria-label="Toggle light and dark appearance"
+          title="Toggle appearance"
+        >
+          <span data-icon="contrast"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="brand">
+          <span class="apple-tile" aria-hidden="true"><i class="apple-mark"></i></span>
+          <div>
+            <b>Property<span class="os">OS</span></b
+            ><small id="workspaceName">Lotus Property Group</small>
+          </div>
+        </div>
+        <nav aria-label="Main">
+          <div style="display: grid; gap: 2px">
+            <button class="nav-item" data-nav data-action="tab" data-tab="more">
+              <span data-icon="sparkle"></span>Personalize
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="overview">
+              <span data-icon="grid"></span>Overview
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="wallet">
+              <span data-icon="wallet"></span>Wallet
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="tenants">
+              <span data-icon="people"></span>Tenants
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="ledger">
+              <span data-icon="rupee"></span>Payments
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="properties">
+              <span data-icon="home"></span>Properties
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="operations">
+              <span data-icon="briefcase"></span>Operations
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="reports">
+              <span data-icon="chart"></span>Reports
+            </button>
+          </div>
+          <p class="nav-title" style="margin-top: 22px">Tools</p>
+          <div style="display: grid; gap: 2px">
+            <button class="nav-item" data-nav data-action="tab" data-tab="studio">
+              <span data-icon="sparkle"></span>Pass studio
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="batch">
+              <span data-icon="send"></span>Collection queue<span class="badge queue-badge" hidden
+                >0</span
+              >
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="automation">
+              <span data-icon="bolt"></span>Automation
+            </button>
+          </div>
+          <p class="nav-title" style="margin-top: 22px">Workspace</p>
+          <div style="display: grid; gap: 2px">
+            <button class="nav-item" data-nav data-action="tab" data-tab="settings">
+              <span data-icon="sliders"></span>Settings
+            </button>
+            <button class="nav-item" data-nav data-action="tab" data-tab="more">
+              <span data-icon="sparkle"></span>Personalize
+            </button>
+          </div>
+        </nav>
+        <div class="profile">
+          <span
+            class="avatar"
+            style="background: #0071e3; width: 34px; height: 34px; font-size: 12px"
+            >AI</span
+          >
+          <div class="who"><b>Ananya Iyer</b><small>Workspace admin</small></div>
+          <button
+            class="icon-btn"
+            data-action="quick-theme"
+            aria-label="Toggle appearance"
+            data-icon="contrast"
+          ></button>
+        </div>
+        <button
+          type="button"
+          class="sidebar-legal"
+          data-action="replay-launch"
+          title="Replay launch screen"
+          aria-label="Replay launch screen"
+        >
+          <i class="apple-mark" aria-hidden="true"></i>PropertyOS
+        </button>
+      </aside>
+
+      <div class="main">
+        <header class="bar" id="bar">
+          <button class="back-btn" data-action="tab" data-tab="more">
+            <span data-icon="chevL"></span>Personalize
+          </button>
+          <div class="bar-title" id="barTitle" aria-hidden="true">Overview</div>
+          <div class="bar-actions">
+            <button class="btn btn-primary btn-sm" data-action="new-tenant">
+              <span data-icon="plus"></span>New tenant
+            </button>
+          </div>
+        </header>
+
+        <main class="content" id="content">
+          <!-- ============ OVERVIEW ============ -->
+          <section class="page" id="overview" data-title="Smart Dashboard">
+            <p class="date" id="ovDate"></p>
+            <h1 class="large-title">Smart Dashboard</h1>
+            <div class="stats" id="ovStats" data-widget="stats"></div>
+
+            <div class="qa" role="group" aria-label="Quick actions" data-widget="quick">
+              <button type="button" data-action="quick" data-go="tenant">
+                <span class="tile" style="background: #0071e3" data-icon="people"></span>Add tenant
+              </button>
+              <button type="button" data-action="quick" data-go="payment">
+                <span class="tile" style="background: #248a3d" data-icon="rupee"></span>Record
+                payment
+              </button>
+              <button type="button" data-action="quick" data-go="invoice">
+                <span class="tile" style="background: #bf4800" data-icon="doc"></span>Create invoice
+              </button>
+              <button type="button" data-action="quick" data-go="property">
+                <span class="tile" style="background: #8944ab" data-icon="home"></span>Add property
+              </button>
+              <button type="button" data-action="quick" data-go="maintenance">
+                <span class="tile" style="background: #636366" data-icon="tool"></span>Log
+                maintenance
+              </button>
+              <button type="button" data-action="quick" data-go="backup">
+                <span class="tile" style="background: #007d8a" data-icon="download"></span
+                ><span>Back up data<small id="qaBackupHint">Not backed up yet</small></span>
+              </button>
+            </div>
+
+            <section
+              class="spatial-stage"
+              id="spatialStage"
+              aria-label="Floating property portfolio"
+              data-widget="stage"
+            >
+              <div class="spatial-backdrop" aria-hidden="true"></div>
+              <div class="spatial-stage-head">
+                <div>
+                  <p class="dash-eyebrow">YOUR PORTFOLIO · IN 3D</p>
+                  <h2>Properties in orbit</h2>
+                  <p>
+                    Bring a property forward. Flip a card for details, or open the Appearance Studio
+                    to redesign the deck.
+                  </p>
+                </div>
+                <div class="spatial-actions">
+                  <button
+                    class="btn btn-ghost btn-sm"
+                    data-action="spatial-spread"
+                    id="spatialSpread"
+                    aria-pressed="false"
+                  >
+                    Spread cards
+                  </button>
+                  <button class="btn btn-ghost btn-sm" data-action="open-spatial-studio">
+                    ✦ Appearance Studio
+                  </button>
+                  <button class="btn btn-primary btn-sm" data-action="tab" data-tab="properties">
+                    Manage portfolio
+                  </button>
+                </div>
+              </div>
+              <div class="spatial-deck" id="spatialDeck" aria-live="polite"></div>
+              <div class="spatial-stage-foot">
+                <span id="spatialCount">Portfolio cards</span>
+                <div class="spatial-deck-controls">
+                  <button type="button" id="spatialPrev" aria-label="Previous property card">
+                    ‹
+                  </button>
+                  <span id="spatialPosition">01</span>
+                  <button type="button" id="spatialNext" aria-label="Next property card">›</button>
+                  <span><i class="spatial-live-dot"></i> Interactive collection</span>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="portfolio-universe"
+              aria-label="Portfolio universe quick navigation"
+              data-widget="universe"
+            >
+              <div class="universe-heading">
+                <div>
+                  <p class="dash-eyebrow">CONNECTED WORKSPACE</p>
+                  <h2>One portfolio. Every moving part.</h2>
+                  <p>
+                    Jump into the part of the workspace you need, or follow the orbit to see how
+                    records connect.
+                  </p>
+                </div>
+                <span class="universe-live"><i></i> Local records</span>
+              </div>
+              <div class="universe-map">
+                <div class="universe-orbit orbit-a" aria-hidden="true"></div>
+                <div class="universe-orbit orbit-b" aria-hidden="true"></div>
+                <button
+                  class="universe-node node-properties"
+                  type="button"
+                  data-action="tab"
+                  data-tab="properties"
+                >
+                  <span class="universe-node-icon">⌂</span
+                  ><span><b>Properties</b><small id="universeProperties">0 places</small></span
+                  ><span class="universe-node-arrow">↗</span>
+                </button>
+                <button
+                  class="universe-node node-tenants"
+                  type="button"
+                  data-action="tab"
+                  data-tab="tenants"
+                >
+                  <span class="universe-node-icon">◎</span
+                  ><span><b>Tenants</b><small id="universeTenants">0 residents</small></span
+                  ><span class="universe-node-arrow">↗</span>
+                </button>
+                <button
+                  class="universe-node node-payments"
+                  type="button"
+                  data-action="tab"
+                  data-tab="ledger"
+                >
+                  <span class="universe-node-icon">₹</span
+                  ><span><b>Payments</b><small id="universePayments">0 receipts</small></span
+                  ><span class="universe-node-arrow">↗</span>
+                </button>
+                <button
+                  class="universe-node node-operations"
+                  type="button"
+                  data-action="tab"
+                  data-tab="operations"
+                >
+                  <span class="universe-node-icon">✳</span
+                  ><span><b>Operations</b><small id="universeOperations">0 open tasks</small></span
+                  ><span class="universe-node-arrow">↗</span>
+                </button>
+                <div class="universe-core" aria-hidden="true">
+                  <span class="universe-core-glow"></span><b>PropertyOS</b
+                  ><small>Portfolio core</small>
+                </div>
+              </div>
+            </section>
+
+            <div class="dash-toolbar" data-widget="dashboard">
+              <div>
+                <p class="dash-eyebrow">PORTFOLIO PULSE</p>
+                <h2 class="dash-title">Your properties, at a glance</h2>
+              </div>
+              <div class="dash-tools">
+                <label class="dash-select-label" for="dashPeriod">Period</label>
+                <select id="dashPeriod" aria-label="Dashboard reporting period">
+                  <option value="month">This month</option>
+                  <option value="quarter">Last 3 months</option>
+                  <option value="half">Last 6 months</option>
+                  <option value="ytd">Year to date</option>
+                </select>
+                <button class="btn btn-gray btn-sm" data-action="export-dashboard">
+                  <span data-icon="download"></span>Export summary
+                </button>
+              </div>
+            </div>
+            <div
+              class="dash-metrics"
+              id="dashMetrics"
+              aria-live="polite"
+              data-widget="dashboard"
+            ></div>
+
+            <section class="sfv-shell" aria-label="Spatial financial overview" data-widget="pulse">
+              <div class="sfv-heading">
+                <div>
+                  <p class="dash-eyebrow">MONEY IN MOTION</p>
+                  <h2>Financial pulse</h2>
+                  <p>
+                    Understand recorded collections, expenses, and upcoming rent activity at a
+                    glance.
+                  </p>
+                </div>
+                <span class="sfv-live"><i></i> Workspace data</span>
+              </div>
+              <div class="sfv-grid">
+                <article class="sfv-panel sfv-chart-panel">
+                  <div class="sfv-panel-head">
+                    <div>
+                      <h3>Income vs expenses</h3>
+                      <p>Last six calendar months</p>
+                    </div>
+                    <div class="sfv-legend">
+                      <span><i class="sfv-income-key"></i>Income</span
+                      ><span><i class="sfv-expense-key"></i>Expenses</span>
+                    </div>
+                  </div>
+                  <div
+                    id="sfvCashChart"
+                    class="sfv-chart"
+                    role="img"
+                    aria-label="Income and expenses for the last six calendar months"
+                  ></div>
+                  <div id="sfvChartSummary" class="sfv-chart-summary"></div>
+                </article>
+                <article class="sfv-panel sfv-collection-panel">
+                  <div class="sfv-panel-head">
+                    <div>
+                      <h3>Rent collection</h3>
+                      <p>Recorded tenant balances</p>
+                    </div>
+                  </div>
+                  <div class="sfv-collection-body">
+                    <div
+                      id="sfvCollectionRing"
+                      class="sfv-collection-ring"
+                      role="img"
+                      aria-label="Rent collection progress"
+                    >
+                      <div><strong id="sfvCollectionRate">—</strong><span>collected</span></div>
+                    </div>
+                    <div class="sfv-collection-stats">
+                      <div><span>Recorded rent/bills</span><b id="sfvBilled">—</b></div>
+                      <div><span>Recorded paid</span><b id="sfvPaid">—</b></div>
+                      <div><span>Still due</span><b id="sfvDue">—</b></div>
+                    </div>
+                  </div>
+                  <p class="sfv-note">
+                    Calculated from current tenant and invoice records; not a bank balance or
+                    accounting statement.
+                  </p>
+                </article>
+                <article class="sfv-panel sfv-calendar-panel">
+                  <div class="sfv-panel-head">
+                    <div>
+                      <h3>Upcoming money dates</h3>
+                      <p>Due dates that need a glance</p>
+                    </div>
+                    <button class="link" data-action="tab" data-tab="ledger">Open payments</button>
+                  </div>
+                  <div id="sfvMoneyDates" class="sfv-money-dates"></div>
+                </article>
+              </div>
+            </section>
+
+            <div data-widget="trends" class="dash-grid">
+              <section class="dash-panel">
+                <div class="dash-panel-head">
+                  <div>
+                    <h3>Cash flow trend</h3>
+                    <p>Recorded payments vs recorded expenses</p>
+                  </div>
+                  <span class="dash-legend"
+                    ><i class="legend-income"></i>Income
+                    <i class="legend-expense"></i>Expenses</span
+                  >
+                </div>
+                <div
+                  id="dashTrend"
+                  class="dash-trend"
+                  role="img"
+                  aria-label="Six-month cash flow chart"
+                ></div>
+                <p class="dash-note">
+                  Based on transactions entered in this workspace; this is not a bank balance.
+                </p>
+              </section>
+              <section class="dash-panel">
+                <div class="dash-panel-head">
+                  <div>
+                    <h3>Portfolio occupancy</h3>
+                    <p>Based on property unit counts and tenant units</p>
+                  </div>
+                </div>
+                <div id="dashOccupancy"></div>
+              </section>
+            </div>
+
+            <div data-widget="operations" class="dash-grid">
+              <section class="dash-panel">
+                <div class="dash-panel-head">
+                  <div>
+                    <h3>Lease renewals</h3>
+                    <p>Active leases ending in the next 60 days</p>
+                  </div>
+                  <button class="link" data-action="tab" data-tab="operations">Manage</button>
+                </div>
+                <div id="dashLeases" class="dash-list"></div>
+              </section>
+              <section class="dash-panel">
+                <div class="dash-panel-head">
+                  <div>
+                    <h3>Maintenance queue</h3>
+                    <p>Requests that still need attention</p>
+                  </div>
+                  <button class="link" data-action="tab" data-tab="operations">View all</button>
+                </div>
+                <div id="dashMaintenance" class="dash-list"></div>
+              </section>
+            </div>
+
+            <div
+              data-widget="activity"
+              class="dash-grid"
+              style="grid-template-columns: minmax(0, 1fr)"
+            >
+              <section class="dash-panel">
+                <div class="dash-panel-head">
+                  <div>
+                    <h3>Recent activity</h3>
+                    <p>Latest payments, invoices, maintenance, leases and deposits</p>
+                  </div>
+                </div>
+                <div id="dashActivity" class="dash-list"></div>
+              </section>
+            </div>
+
+            <div class="section-head" data-widget="attention">
+              <h2>Needs attention</h2>
+              <button class="link" data-action="tab" data-tab="tenants">See all tenants</button>
+            </div>
+            <div class="group" id="ovDues" data-widget="attention"></div>
+
+            <div class="section-head" data-widget="payments">
+              <h2>Recent payments</h2>
+              <button class="link" data-action="tab" data-tab="ledger">See all payments</button>
+            </div>
+            <div class="group" id="ovRecent" data-widget="payments"></div>
+          </section>
+
+          <!-- ============ WALLET ============ -->
+          <section class="page" id="wallet" data-title="Wallet">
+            <h1 class="large-title">Wallet</h1>
+            <p class="lead">
+              Every tenant has a rent pass. Tap the stack to fan it out, then tap a pass to flip it
+              for the UPI QR code.
+            </p>
+
+            <section class="wallet-page-hero" id="walletHero" aria-label="Wallet overview">
+              <div class="wallet-hero-top">
+                <p class="wallet-hero-eyebrow"><i></i> Rent passes</p>
+                <div class="wallet-hero-menu">
+                  <button
+                    type="button"
+                    id="stackToggle"
+                    data-action="toggle-stack"
+                    aria-expanded="false"
+                    aria-label="Show all passes"
+                    title="Show all passes"
+                  >
+                    <span data-icon="list"></span>
+                  </button>
+                  <button
+                    type="button"
+                    data-action="new-tenant"
+                    aria-label="Add tenant"
+                    title="Add tenant"
+                  >
+                    <span data-icon="plus"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="wallet-scene" id="walletScene">
+                <div class="wallet-fan" id="walletFan" aria-live="polite"></div>
+                <div
+                  class="wallet-folder"
+                  id="walletFolder"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Wallet folder with total outstanding balance. Activate to open or close the passes."
+                >
+                  <span class="wf-tab"
+                    ><span data-icon="folder"></span
+                    ><span id="walletFolderCount">0 passes</span></span
+                  >
+                  <span class="wf-chev" aria-hidden="true"><span data-icon="chevD"></span></span>
+                  <div class="wallet-balance" id="walletBalance">
+                    <p class="wallet-balance-label">Total outstanding</p>
+                    <p class="wallet-balance-amount" id="walletBalanceAmount">₹0</p>
+                    <p class="wallet-balance-hint" id="walletBalanceHint">
+                      Across all active rent passes
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="wallet-hide"
+                id="walletHideBalance"
+                data-action="toggle-hide-balance"
+                aria-pressed="false"
+              >
+                <span data-icon="eyeOff"></span><span data-lbl>Hide the balance</span>
+              </button>
+              <div class="wallet-actions" role="group" aria-label="Wallet actions">
+                <button type="button" class="wallet-action" data-action="tab" data-tab="batch">
+                  <span class="circle"><span data-icon="send"></span></span>Collect
+                </button>
+                <button type="button" class="wallet-action" data-action="quick" data-go="payment">
+                  <span class="circle"><span data-icon="rupee"></span></span>Record
+                </button>
+                <button type="button" class="wallet-action" data-action="wallet-receipts">
+                  <span class="circle"><span data-icon="doc"></span></span>Receipts
+                </button>
+                <button type="button" class="wallet-action" data-action="new-tenant">
+                  <span class="circle"><span data-icon="plus"></span></span>Add pass
+                </button>
+              </div>
+            </section>
+
+            <label class="search wallet-search"
+              ><span data-icon="search"></span
+              ><input
+                id="walletSearch"
+                type="search"
+                placeholder="Search Wallet passes and receipts"
+                aria-label="Search Wallet passes and receipts"
+                autocomplete="off"
+            /></label>
+            <div
+              class="seg wallet-seg"
+              id="walletSeg"
+              role="radiogroup"
+              aria-label="Wallet sections"
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked="true"
+                data-action="wallet-view"
+                data-view="passes"
+              >
+                Passes
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-action="wallet-view"
+                data-view="receipts"
+              >
+                Receipts &amp; more
+              </button>
+            </div>
+
+            <div id="walletPasses">
+              <div id="passHistory" aria-live="polite"></div>
+            </div>
+            <div id="walletReceipts" hidden></div>
+          </section>
+
+          <!-- ============ TENANTS ============ -->
+          <section class="page" id="tenants" data-title="Tenants">
+            <h1 class="large-title">Resident Archive</h1>
+            <section class="tenant-spatial-hero" aria-label="Tenant overview">
+              <div class="soh-top">
+                <div>
+                  <div class="soh-kicker">TENANT PASSES · RESIDENT DETAILS</div>
+                  <h2 class="soh-title">Resident identity files</h2>
+                  <p class="soh-copy">
+                    A pass for every resident. Tap a card to open that tenant's record, or use the
+                    table for editing.
+                  </p>
+                </div>
+                <span class="soh-chip" id="tenantOrbitCount">0 tenants</span>
+              </div>
+              <div class="tenant-constellation" id="tenantConstellation" aria-live="polite"></div>
+            </section>
+            <div class="toolbar">
+              <label class="search"
+                ><span data-icon="search"></span
+                ><input
+                  id="tenantSearch"
+                  type="search"
+                  placeholder="Search tenants"
+                  aria-label="Search tenants"
+              /></label>
+              <span style="flex: 1"></span>
+              <button class="btn btn-tint" data-action="new-tenant">
+                <span data-icon="plus"></span>Add tenant
+              </button>
+            </div>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tenant</th>
+                    <th class="hide-sm">Deposit</th>
+                    <th class="hide-sm">Meter</th>
+                    <th class="num">Balance</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="tenantRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ PAYMENTS ============ -->
+          <section class="page" id="ledger" data-title="Payments">
+            <h1 class="large-title">Payments</h1>
+            <div class="pay-grid">
+              <form id="payForm">
+                <h2 class="group-title" style="margin-top: 0">Record a payment</h2>
+                <div class="group form">
+                  <div class="row">
+                    <label for="payTenant">Tenant</label
+                    ><select id="payTenant" required></select>
+                  </div>
+                  <div class="row">
+                    <label for="payAmount">Amount (₹)</label
+                    ><input
+                      id="payAmount"
+                      type="number"
+                      min="1"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="5000"
+                      required
+                    />
+                  </div>
+                  <div class="row">
+                    <label for="payInvoice">Allocate to invoice</label
+                    ><select id="payInvoice">
+                      <option value="">Unallocated / advance</option>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <label for="payMethod">Method</label>
+                    <select id="payMethod">
+                      <option>UPI</option>
+                      <option>Bank transfer</option>
+                      <option>Cash</option>
+                      <option>Cheque</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <label for="payReference">Reference (optional)</label
+                    ><input
+                      id="payReference"
+                      maxlength="120"
+                      placeholder="UPI reference / bank ref"
+                    />
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-lg" type="submit" style="margin-top: 16px">
+                  Save payment
+                </button>
+              </form>
+              <div>
+                <h2 class="group-title" style="margin-top: 0">Payment history</h2>
+                <div class="group table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Receipt</th>
+                        <th>Tenant</th>
+                        <th>Date</th>
+                        <th class="hide-sm">Method</th>
+                        <th class="num">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ledgerRows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>Invoices &amp; billing periods</h2>
+              <span class="row-sub">Monthly charges and payment allocation</span>
+            </div>
+            <div class="group form" style="margin-bottom: 14px">
+              <div class="row">
+                <label for="invoicePeriod">Billing period</label
+                ><input id="invoicePeriod" type="month" required />
+              </div>
+              <div class="row">
+                <label for="invoiceDueDate">Due date</label
+                ><input id="invoiceDueDate" type="date" required />
+              </div>
+              <button class="btn btn-primary" type="button" data-action="generate-invoices">
+                Generate invoices for period
+              </button>
+            </div>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Tenant / period</th>
+                    <th>Due date</th>
+                    <th>Status</th>
+                    <th class="num">Total</th>
+                    <th class="num">Paid</th>
+                    <th class="num">Balance</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceRows"></tbody>
+              </table>
+            </div>
+
+            <div class="section-head">
+              <h2>Security deposits</h2>
+              <span class="row-sub">Tracked separately from rent income</span>
+            </div>
+            <form id="depositForm" class="group form" style="margin-bottom: 14px">
+              <div class="row">
+                <label for="depositTenant">Tenant</label
+                ><select id="depositTenant" required></select>
+              </div>
+              <div class="row">
+                <label for="depositAmount">Amount (₹)</label
+                ><input
+                  id="depositAmount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  required
+                  placeholder="15000"
+                />
+              </div>
+              <div class="row">
+                <label for="depositType">Transaction</label
+                ><select id="depositType">
+                  <option value="received">Deposit received</option>
+                  <option value="refund">Refund paid</option>
+                  <option value="deduction">Deduction</option>
+                </select>
+              </div>
+              <div class="row">
+                <label for="depositDate">Date</label><input id="depositDate" type="date" required />
+              </div>
+              <div class="row">
+                <label for="depositNote">Note / reference</label
+                ><input
+                  id="depositNote"
+                  maxlength="180"
+                  placeholder="Move-in deposit / refund reason"
+                />
+              </div>
+              <button class="btn btn-primary" type="submit">Record deposit transaction</button>
+            </form>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Tenant</th>
+                    <th>Type</th>
+                    <th>Reference / note</th>
+                    <th class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="depositRows"></tbody>
+              </table>
+            </div>
+
+            <div class="section-head">
+              <h2>Financial audit trail</h2>
+              <span class="row-sub">Recent local record changes</span>
+            </div>
+            <div class="group" id="financialAuditRows" style="padding: 12px 16px"></div>
+          </section>
+
+          <!-- ============ PASS STUDIO ============ -->
+          <section class="page" id="studio" data-title="Pass studio">
+            <h1 class="large-title">Pass studio</h1>
+            <p class="lead">
+              Preview a rent pass, adjust the electricity reading, then save it as an image or send
+              it on WhatsApp.
+            </p>
+            <div class="studio-grid">
+              <div class="studio-preview">
+                <div class="face skin skin-blue static" id="studioPass"></div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" data-action="studio-png">
+                    <span data-icon="download"></span>Save as PNG
+                  </button>
+                  <button class="btn btn-gray" data-action="studio-whatsapp">
+                    <span data-icon="send"></span>Send on WhatsApp
+                  </button>
+                </div>
+              </div>
+              <form class="studio-controls" id="studioForm" onsubmit="return false;">
+                <h2 class="group-title" style="margin-top: 0">Pass</h2>
+                <div class="group form">
+                  <div class="row">
+                    <label for="stTenant">Tenant</label
+                    ><select id="stTenant"></select>
+                  </div>
+                  <div class="row">
+                    <label for="stSkin">Finish</label>
+                    <select id="stSkin">
+                      <option value="blue">Electric Blue</option>
+                      <option value="amber">Amber Gold</option>
+                      <option value="emerald">Emerald</option>
+                      <option value="titanium">Titanium</option>
+                      <option value="violet">Royal Violet</option>
+                      <option value="rose">Rose</option>
+                      <option value="teal">Lagoon Teal</option>
+                      <option value="midnight">Midnight</option>
+                      <option value="copper">Copper</option>
+                      <option value="ruby">Ruby</option>
+                      <option value="lavender">Lavender</option>
+                      <option value="ocean">Ocean</option>
+                      <option value="sunset">Sunset</option>
+                      <option value="forest">Forest</option>
+                      <option value="sapphire">Sapphire</option>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <label for="stStatus">Status</label>
+                    <select id="stStatus">
+                      <option value="RENT DUE">Rent due</option>
+                      <option value="PARTIALLY PAID">Partially paid</option>
+                      <option value="PAID RECEIPT">Paid</option>
+                      <option value="OVERDUE">Overdue</option>
+                    </select>
+                  </div>
+                </div>
+                <h2 class="group-title">Electricity and water</h2>
+                <div class="group form">
+                  <div class="row">
+                    <label for="stPrev">Previous reading</label
+                    ><input id="stPrev" type="number" min="0" inputmode="numeric" />
+                  </div>
+                  <div class="row">
+                    <label for="stCurr">Current reading</label
+                    ><input id="stCurr" type="number" min="0" inputmode="numeric" />
+                  </div>
+                  <div class="row">
+                    <label for="stRate">Rate per unit (₹)</label
+                    ><input id="stRate" type="number" min="0" step="0.5" inputmode="decimal" />
+                  </div>
+                  <div class="row">
+                    <label for="stElec">Electricity charge</label
+                    ><input id="stElec" readonly tabindex="-1" />
+                  </div>
+                  <div class="row">
+                    <label for="stWater">Water and upkeep (₹)</label
+                    ><input id="stWater" type="number" min="0" inputmode="numeric" />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-tint btn-lg"
+                  style="margin-top: 16px"
+                  data-action="studio-apply"
+                >
+                  Save changes to tenant
+                </button>
+                <p class="foot">
+                  The preview updates as you type. Saving writes the finish, status, readings and
+                  charges to the tenant's pass.
+                </p>
+              </form>
+            </div>
+          </section>
+
+          <!-- ============ COLLECTION QUEUE ============ -->
+          <section class="page" id="batch" data-title="Collection queue">
+            <h1 class="large-title">Collection queue</h1>
+            <p class="lead">
+              Send this month's rent reminders one at a time. WhatsApp opens for each tenant so you
+              can check the message before it goes out.
+            </p>
+            <div class="group">
+              <div class="row" style="display: block; padding: 16px">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: baseline;
+                    gap: 12px;
+                  "
+                >
+                  <b id="queueSummary" style="font-size: 17px; font-weight: 600"></b>
+                  <span id="queueTotal" class="money"></span>
+                </div>
+                <div class="progress" aria-hidden="true">
+                  <i id="queueBar" style="width: 0%"></i>
+                </div>
+              </div>
+            </div>
+            <button
+              class="btn btn-primary btn-lg"
+              id="queueNext"
+              data-action="queue-next"
+              style="margin-top: 16px"
+            >
+              <span data-icon="send"></span>Send next reminder
+            </button>
+            <h2 class="group-title">Reminders</h2>
+            <div class="group" id="queueList"></div>
+          </section>
+
+          <!-- ============ PROPERTIES ============ -->
+          <section class="page" id="properties" data-title="Properties">
+            <h1 class="large-title">Properties</h1>
+            <p class="lead">
+              A visual portfolio of your buildings, homes and units. Add cover photography, or let
+              PropertyOS generate art for you.
+            </p>
+            <form id="propertyForm" class="inline-form">
+              <input
+                id="prName"
+                required
+                placeholder="Property name, e.g. Cedar Villa"
+                aria-label="Property name"
+              />
+              <select id="prType" aria-label="Property type">
+                <option>Apartment</option>
+                <option>Villa</option>
+                <option>House</option>
+                <option>Commercial</option>
+                <option>PG / Hostel</option>
+                <option>Other</option>
+              </select>
+              <input
+                id="prAddress"
+                required
+                placeholder="Address / location"
+                aria-label="Property address"
+              />
+              <input
+                id="prUnits"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Total units"
+                aria-label="Total units"
+              />
+              <input
+                id="prImage"
+                class="full"
+                type="url"
+                placeholder="Cover image URL (optional — will generate art if empty)"
+                aria-label="Cover image URL"
+              />
+              <input
+                id="prLogo"
+                placeholder="Property logo text (optional)"
+                aria-label="Property logo text"
+              />
+              <button class="btn btn-primary" type="submit">Add property</button>
+            </form>
+            <div id="propertyCards" class="property-grid"></div>
+          </section>
+
+          <!-- ============ OPERATIONS ============ -->
+          <section class="page" id="operations" data-title="Operations">
+            <h1 class="large-title">Operations</h1>
+            <p class="lead">
+              Manage leases, maintenance, expenses and documents in one connected workspace.
+            </p>
+            <div class="module-grid" id="operationsStats"></div>
+
+            <div class="module-head">
+              <h2>Leases &amp; renewals</h2>
+              <span class="tag" id="leaseCount">0 leases</span>
+            </div>
+            <form id="leaseForm" class="inline-form">
+              <select id="leaseTenant" required aria-label="Tenant"></select>
+              <input id="leaseStart" type="date" required aria-label="Lease start date" />
+              <input id="leaseEnd" type="date" required aria-label="Lease end date" />
+              <input
+                id="leaseRent"
+                type="number"
+                min="0"
+                required
+                placeholder="Agreed monthly rent ₹"
+                aria-label="Agreed monthly rent"
+              />
+              <button class="btn btn-primary" type="submit">Add lease</button>
+            </form>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tenant</th>
+                    <th>Period</th>
+                    <th>Rent</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="leaseRows"></tbody>
+              </table>
+            </div>
+
+            <div class="module-head">
+              <h2>Maintenance requests</h2>
+              <button class="btn btn-tint" data-action="new-maintenance">+ New request</button>
+            </div>
+            <form id="maintenanceForm" class="inline-form">
+              <input
+                id="mtProperty"
+                required
+                placeholder="Property / building"
+                aria-label="Maintenance property"
+              />
+              <input id="mtUnit" placeholder="Unit (optional)" aria-label="Unit" />
+              <input
+                id="mtIssue"
+                required
+                placeholder="Issue / work needed"
+                aria-label="Maintenance issue"
+              />
+              <select id="mtPriority" aria-label="Priority">
+                <option>Normal</option>
+                <option>High</option>
+                <option>Urgent</option>
+                <option>Low</option>
+              </select>
+              <input
+                id="mtVendor"
+                placeholder="Assigned vendor (optional)"
+                aria-label="Assigned vendor"
+              />
+              <button class="btn btn-primary" type="submit">Create request</button>
+            </form>
+            <section
+              class="mv-section"
+              id="maintenanceVisualBoard"
+              aria-label="Visual maintenance board"
+            ></section>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Request</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Vendor</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="maintenanceRows"></tbody>
+              </table>
+            </div>
+
+            <div class="module-head">
+              <h2>Expenses</h2>
+              <span class="money" id="expenseTotal"></span>
+            </div>
+            <form id="expenseForm" class="inline-form">
+              <input
+                id="exProperty"
+                required
+                placeholder="Property"
+                aria-label="Expense property"
+              />
+              <select id="exCategory" aria-label="Expense category">
+                <option>Repairs</option>
+                <option>Utilities</option>
+                <option>Insurance</option>
+                <option>Taxes</option>
+                <option>Cleaning</option>
+                <option>Management</option>
+                <option>Other</option>
+              </select>
+              <input
+                id="exAmount"
+                type="number"
+                min="1"
+                step="0.01"
+                required
+                placeholder="Amount ₹"
+                aria-label="Expense amount"
+              />
+              <input id="exDate" type="date" required aria-label="Expense date" />
+              <input
+                id="exNote"
+                placeholder="Description / reference"
+                aria-label="Expense description"
+              />
+              <button class="btn btn-primary" type="submit">Record expense</button>
+            </form>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Property</th>
+                    <th>Category</th>
+                    <th>Note</th>
+                    <th class="num">Amount</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="expenseRows"></tbody>
+              </table>
+            </div>
+
+            <div class="module-head"><h2>Document register</h2></div>
+            <form id="documentForm" class="inline-form">
+              <input
+                id="docTitle"
+                required
+                placeholder="Document name"
+                aria-label="Document name"
+              />
+              <select id="docType" aria-label="Document type">
+                <option>Lease</option>
+                <option>Identity</option>
+                <option>Invoice</option>
+                <option>Receipt</option>
+                <option>Inspection</option>
+                <option>Insurance</option>
+                <option>Other</option>
+              </select>
+              <input
+                id="docRelated"
+                placeholder="Related property / tenant"
+                aria-label="Related property or tenant"
+              />
+              <input
+                id="docRef"
+                placeholder="File URL or reference (optional)"
+                aria-label="Document URL or reference"
+              />
+              <button class="btn btn-primary" type="submit">Add document</button>
+            </form>
+            <div class="group" id="documentRows"></div>
+            <p class="small-note">
+              The document register stores names and references only. Files are not uploaded to a
+              secure server in this single-file version.
+            </p>
+          </section>
+
+          <!-- ============ REPORTS ============ -->
+          <section class="page" id="reports" data-title="Reports">
+            <h1 class="large-title">Reports</h1>
+            <p class="lead">
+              A live snapshot from the records stored in this workspace. Export a backup from
+              Settings to preserve your data.
+            </p>
+            <div class="module-grid" id="reportStats"></div>
+            <div class="module-head">
+              <h2>Financial pulse</h2>
+              <span class="tag">Local records</span>
+            </div>
+            <div class="module-grid" id="financialPulse"></div>
+
+            <div class="module-head">
+              <h2>Bank statement reconciliation</h2>
+              <span class="tag">Compare only · no bank connection</span>
+            </div>
+            <p class="small-note">
+              Import a CSV bank statement with date, amount and an optional reference column.
+              PropertyOS compares it with locally recorded receipts; it does not connect to your
+              bank or verify payment settlement.
+            </p>
+            <div class="toolbar" style="margin-bottom: 10px; gap: 8px; flex-wrap: wrap">
+              <label class="btn btn-gray" for="reconcileFile"
+                >Import bank CSV<input
+                  id="reconcileFile"
+                  type="file"
+                  accept=".csv,text/csv"
+                  style="display: none"
+              /></label>
+              <span id="reconcileStatus" class="small-note">No statement imported.</span>
+            </div>
+            <div class="group table-wrap" id="reconcileResults" style="display: none">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Statement reference</th>
+                    <th class="num">Amount</th>
+                    <th>Comparison</th>
+                    <th>PropertyOS receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="reconcileRows"></tbody>
+              </table>
+            </div>
+
+            <div class="module-head">
+              <h2>Payment integrity</h2>
+              <span class="tag" id="duplicatePaymentCount">0 potential duplicates</span>
+            </div>
+            <div
+              class="group"
+              id="paymentIntegrityRows"
+              style="padding: 8px 16px; margin-bottom: 20px"
+            ></div>
+
+            <div class="module-head">
+              <h2>Invoice balances by tenant</h2>
+              <span class="tag">Recorded allocations</span>
+            </div>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tenant</th>
+                    <th>Invoice count</th>
+                    <th class="num">Invoiced</th>
+                    <th class="num">Allocated</th>
+                    <th class="num">Outstanding</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tenantBalanceRows"></tbody>
+              </table>
+            </div>
+            <div
+              class="group"
+              id="financialAttention"
+              style="padding: 8px 16px; margin: 14px 0 22px"
+            ></div>
+
+            <div class="module-head">
+              <h2>Unified financial ledger</h2>
+              <span class="tag" id="unifiedLedgerCount">0 entries</span>
+            </div>
+            <p class="small-note">
+              A chronological view of locally recorded payments, expenses, deposits and invoice
+              charges. Invoice charges are not cash receipts; deposit entries are shown separately
+              from income.
+            </p>
+            <div class="toolbar" style="margin-bottom: 12px; gap: 8px; flex-wrap: wrap">
+              <label class="search" style="min-width: 180px; flex: 1"
+                ><span data-icon="search"></span
+                ><input
+                  id="ledgerSearch"
+                  type="search"
+                  placeholder="Search tenant, property, reference…"
+                  aria-label="Search financial ledger"
+              /></label>
+              <select
+                id="ledgerTypeFilter"
+                aria-label="Filter ledger type"
+                style="max-width: 180px"
+              >
+                <option value="all">All transaction types</option>
+                <option value="payment">Payments received</option>
+                <option value="expense">Expenses</option>
+                <option value="deposit">Security deposits</option>
+                <option value="invoice">Invoice charges</option>
+              </select>
+              <button class="btn btn-gray" data-action="export-ledger-csv">Export CSV</button>
+            </div>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type / reference</th>
+                    <th>Tenant / property</th>
+                    <th>Classification</th>
+                    <th class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="unifiedLedgerRows"></tbody>
+              </table>
+            </div>
+
+            <div class="module-head">
+              <h2>Portfolio collection</h2>
+              <button class="btn btn-gray" data-action="export">Export data</button>
+            </div>
+            <div class="group table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tenant</th>
+                    <th>Property / unit</th>
+                    <th>Status</th>
+                    <th class="num">Billed</th>
+                    <th class="num">Paid</th>
+                    <th class="num">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="reportRows"></tbody>
+              </table>
+            </div>
+            <p class="small-note">
+              This is an operational snapshot, not a tax filing or audited financial statement.
+              Where invoices exist, balances are derived from invoice totals and payments allocated
+              to those invoices; legacy tenants without invoices use the older tenant balance.
+            </p>
+          </section>
+
+          <!-- ============ AUTOMATION ============ -->
+          <section class="page" id="automation" data-title="Automation">
+            <h1 class="large-title">Automation</h1>
+            <p class="lead">
+              Configure workflow rules for your team. In this local prototype, rules are saved as
+              settings; scheduled delivery requires a connected backend and messaging provider.
+            </p>
+            <div class="module-grid" id="automationStats"></div>
+            <div class="group" id="workflowRows"></div>
+            <div class="module-head">
+              <h2>Automation activity</h2>
+              <button class="btn btn-gray" data-action="clear-activity">Clear log</button>
+            </div>
+            <div class="group" id="automationLog"></div>
+            <p class="small-note">
+              WhatsApp reminders still open as drafts for a human to review. No message is
+              automatically sent, and no payment is marked received by opening a UPI app.
+            </p>
+          </section>
+
+          <!-- ============ MORE (mobile) ============ -->
+          <section
+            class="page"
+            id="more"
+            data-title="Personalize"
+            aria-label="More tools and customization center"
+          >
+            <div class="spatial-hub-hero">
+              <div class="spatial-hub-copy">
+                <span class="spatial-eyebrow"
+                  ><span class="spatial-live-dot"></span> PROPERTYOS · SPATIAL WORKSPACE</span
+                >
+                <h1 class="large-title">Your workspace, <span>reimagined.</span></h1>
+                <p class="lead">
+                  Specialist tools, a Control Center, and a Customization Studio that lets you shape
+                  materials, wallpaper, the dock, the wallet and your dashboard.
+                </p>
+                <div class="spatial-hub-actions">
+                  <button type="button" class="btn btn-primary" data-action="scroll-customization">
+                    <span data-icon="sliders"></span> Open Customization Studio
+                  </button>
+                  <button type="button" class="btn btn-gray" data-action="tab" data-tab="settings">
+                    <span data-icon="settings"></span> Workspace settings
+                  </button>
+                </div>
+              </div>
+              <div class="spatial-orb-art" aria-hidden="true">
+                <div class="spatial-orb-ring ring-a"></div>
+                <div class="spatial-orb-ring ring-b"></div>
+                <div class="spatial-orb-core"><span>⌂</span></div>
+                <i class="orb-star star-a">✦</i><i class="orb-star star-b">✧</i
+                ><i class="orb-star star-c">·</i>
+              </div>
+            </div>
+            <div class="spatial-hub-section-head">
+              <div>
+                <h2>Workspace modules</h2>
+                <p>Jump straight into the tools you use every day.</p>
+              </div>
+              <span class="spatial-section-tag">QUICK LAUNCH</span>
+            </div>
+            <div class="spatial-launch-grid">
+              <button class="spatial-launch-card" data-action="tab" data-tab="properties">
+                <span class="spatial-launch-icon icon-blue"><span data-icon="home"></span></span
+                ><b>Properties</b><small>Portfolio, units &amp; occupancy</small
+                ><span class="spatial-launch-arrow">↗</span>
+              </button>
+              <button class="spatial-launch-card" data-action="tab" data-tab="tenants">
+                <span class="spatial-launch-icon icon-violet"><span data-icon="people"></span></span
+                ><b>Tenants</b><small>Resident records &amp; balances</small
+                ><span class="spatial-launch-arrow">↗</span>
+              </button>
+              <button class="spatial-launch-card" data-action="tab" data-tab="ledger">
+                <span class="spatial-launch-icon icon-green"><span data-icon="rupee"></span></span
+                ><b>Payments</b><small>Ledger, invoices &amp; receipts</small
+                ><span class="spatial-launch-arrow">↗</span>
+              </button>
+              <button class="spatial-launch-card" data-action="tab" data-tab="operations">
+                <span class="spatial-launch-icon icon-orange"
+                  ><span data-icon="briefcase"></span></span
+                ><b>Operations</b><small>Maintenance &amp; follow-ups</small
+                ><span class="spatial-launch-arrow">↗</span>
+              </button>
+              <button class="spatial-launch-card" data-action="tab" data-tab="reports">
+                <span class="spatial-launch-icon icon-cyan"><span data-icon="chart"></span></span
+                ><b>Reports</b><small>Portfolio &amp; finance insights</small
+                ><span class="spatial-launch-arrow">↗</span>
+              </button>
+              <button class="spatial-launch-card" data-action="tab" data-tab="automation">
+                <span class="spatial-launch-icon icon-pink"><span data-icon="bolt"></span></span
+                ><b>Automation</b><small>Rules &amp; workflow activity</small
+                ><span class="spatial-launch-arrow">↗</span>
+              </button>
+            </div>
+            <h2 class="group-title">Tools</h2>
+            <div class="group">
+              <button class="row row-btn" data-action="tab" data-tab="studio">
+                <span class="tile" style="background: #8944ab" data-icon="sparkle"></span
+                ><span class="row-main">Pass studio</span
+                ><span class="chev" data-icon="chev"></span>
+              </button>
+              <button class="row row-btn" data-action="tab" data-tab="batch">
+                <span class="tile" style="background: #248a3d" data-icon="send"></span
+                ><span class="row-main">Collection queue</span
+                ><span class="badge queue-badge" hidden>0</span
+                ><span class="chev" data-icon="chev"></span>
+              </button>
+              <button class="row row-btn" data-action="tab" data-tab="settings">
+                <span class="tile" style="background: #636366" data-icon="sliders"></span
+                ><span class="row-main">Settings</span><span class="chev" data-icon="chev"></span>
+              </button>
+            </div>
+
+            <section id="customizationStudio" aria-labelledby="czTitle">
+              <div class="spatial-hub-section-head customization-hub-heading">
+                <div>
+                  <h2 id="czTitle">Customization Studio</h2>
+                  <p>
+                    Preview any change live, then apply it. Visual settings are saved separately
+                    from your property and financial records.
+                  </p>
+                </div>
+                <span class="spatial-section-tag">LIVE PREVIEW</span>
+              </div>
+
+              <div class="os-custom-preview" id="osCustomPreview" aria-labelledby="osPreviewTitle">
+                <div class="os-preview-copy">
+                  <span class="os-preview-kicker">YOUR ENVIRONMENT</span>
+                  <h3 id="osPreviewTitle">Shape your PropertyOS</h3>
+                  <p>
+                    Try a look, adjust the details, and see your setup summary update as you go.
+                  </p>
+                  <div class="os-preview-tags" aria-live="polite">
+                    <span id="osPreviewTheme">Automatic theme</span>
+                    <span id="osPreviewAccent">Blue accent</span>
+                    <span id="osPreviewDensity">Comfortable layout</span>
+                  </div>
+                </div>
+                <div
+                  class="os-preview-device"
+                  id="osPreviewDevice"
+                  aria-label="Decorative interface preview"
+                >
+                  <div class="os-preview-top">
+                    <span class="os-preview-dots"><i></i><i></i><i></i></span><span>PROPERTYOS</span
+                    ><span class="os-preview-avatar">P</span>
+                  </div>
+                  <div class="os-preview-layout">
+                    <div class="os-preview-rail"><i></i><i></i><i></i><i></i></div>
+                    <div class="os-preview-screen">
+                      <div class="os-preview-greeting">
+                        <small>YOUR WORKSPACE</small><b>Good to see you.</b>
+                      </div>
+                      <div class="os-preview-metrics"><i></i><i></i><i></i></div>
+                      <div class="os-preview-content"><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                  <div class="os-preview-caption">
+                    Illustrative preview · your actual screens remain unchanged until you apply
+                    settings
+                  </div>
+                </div>
+              </div>
+
+              <div class="cz-tabs" role="tablist" aria-label="Customization areas">
+                <button
+                  type="button"
+                  role="tab"
+                  id="czt-appearance"
+                  aria-selected="true"
+                  aria-controls="czp-appearance"
+                  data-cz="appearance"
+                >
+                  Appearance
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="czt-materials"
+                  aria-selected="false"
+                  aria-controls="czp-materials"
+                  data-cz="materials"
+                  tabindex="-1"
+                >
+                  Materials &amp; motion
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="czt-wallet"
+                  aria-selected="false"
+                  aria-controls="czp-wallet"
+                  data-cz="wallet"
+                  tabindex="-1"
+                >
+                  Wallet &amp; dashboard
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="czt-dock"
+                  aria-selected="false"
+                  aria-controls="czp-dock"
+                  data-cz="dock"
+                  tabindex="-1"
+                >
+                  Dock &amp; layout
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="czt-looks"
+                  aria-selected="false"
+                  aria-controls="czp-looks"
+                  data-cz="looks"
+                  tabindex="-1"
+                >
+                  Looks &amp; profiles
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="czt-sound"
+                  aria-selected="false"
+                  aria-controls="czp-sound"
+                  data-cz="sound"
+                  tabindex="-1"
+                >
+                  Sound &amp; Music
+                </button>
+              </div>
+
+              <div
+                class="cz-pane"
+                id="czp-appearance"
+                role="tabpanel"
+                aria-labelledby="czt-appearance"
+              >
+                <div class="custom-grid">
+                  <section class="group custom-panel" aria-labelledby="customAppearanceTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #0071e3" data-icon="sliders"></span>
+                      <div>
+                        <h2 id="customAppearanceTitle">Appearance</h2>
+                        <p>Theme, accent, type and readability</p>
+                      </div>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualTheme">Theme</label
+                      ><select id="visualTheme">
+                        <option value="system">Automatic</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                      </select>
+                    </div>
+                    <div class="custom-control">
+                      <label>Accent colour</label>
+                      <div class="cz-swatches" id="customAccents">
+                        <button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#0a84ff"
+                          style="background: #0a84ff"
+                          aria-label="Blue accent"
+                          aria-pressed="false"
+                        ></button
+                        ><button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#5e5ce6"
+                          style="background: #5e5ce6"
+                          aria-label="Indigo accent"
+                          aria-pressed="false"
+                        ></button
+                        ><button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#bf5af2"
+                          style="background: #bf5af2"
+                          aria-label="Purple accent"
+                          aria-pressed="false"
+                        ></button
+                        ><button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#ff375f"
+                          style="background: #ff375f"
+                          aria-label="Pink accent"
+                          aria-pressed="false"
+                        ></button
+                        ><button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#ff9f0a"
+                          style="background: #ff9f0a"
+                          aria-label="Orange accent"
+                          aria-pressed="false"
+                        ></button
+                        ><button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#30d158"
+                          style="background: #30d158"
+                          aria-label="Green accent"
+                          aria-pressed="false"
+                        ></button
+                        ><button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#64d2ff"
+                          style="background: #64d2ff"
+                          aria-label="Cyan accent"
+                          aria-pressed="false"
+                        ></button
+                        ><button
+                          type="button"
+                          class="cc-swatch"
+                          data-accent="#8e8e93"
+                          style="background: #8e8e93"
+                          aria-label="Graphite accent"
+                          aria-pressed="false"
+                        ></button>
+                      </div>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualAccent">Custom accent</label
+                      ><input id="visualAccent" type="color" value="#0a84ff" />
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualFont">Typeface</label
+                      ><select id="visualFont">
+                        <option value="sf">SF Pro (default)</option>
+                        <option value="rounded">SF Rounded</option>
+                        <option value="serif">New York (serif)</option>
+                        <option value="mono">SF Mono</option>
+                      </select>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualRadius">Corner style</label
+                      ><select id="visualRadius">
+                        <option value="sharp">Sharp</option>
+                        <option value="balanced">Balanced</option>
+                        <option value="rounded">Rounded</option>
+                      </select>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualDensity">Layout density</label
+                      ><select id="visualDensity">
+                        <option value="compact">Compact</option>
+                        <option value="comfortable">Comfortable</option>
+                        <option value="spacious">Spacious</option>
+                      </select>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualTextScale"
+                        >Text size <output id="visualTextScaleValue">100%</output></label
+                      ><input
+                        id="visualTextScale"
+                        type="range"
+                        min="90"
+                        max="115"
+                        step="5"
+                        value="100"
+                      />
+                    </div>
+                  </section>
+                  <section class="group custom-panel" aria-labelledby="customWpTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #bf5af2" data-icon="layers"></span>
+                      <div>
+                        <h2 id="customWpTitle">Wallpaper</h2>
+                        <p>The light that glows behind the glass</p>
+                      </div>
+                    </div>
+                    <div class="cz-wp-grid" id="customWallpapers">
+                      <button type="button" class="cz-wp" data-wp="none" aria-pressed="false">
+                        <i style="background: var(--bg); border: 1px solid var(--sep)"></i>Plain
+                      </button>
+                      <button type="button" class="cz-wp" data-wp="aurora" aria-pressed="false">
+                        <i style="background: linear-gradient(135deg, #0a84ff, #bf5af2)"></i>Aurora
+                      </button>
+                      <button type="button" class="cz-wp" data-wp="dusk" aria-pressed="false">
+                        <i
+                          style="background: linear-gradient(135deg, #ff9f0a, #ff375f 55%, #5e5ce6)"
+                        ></i
+                        >Dusk
+                      </button>
+                      <button type="button" class="cz-wp" data-wp="ocean" aria-pressed="false">
+                        <i
+                          style="background: linear-gradient(135deg, #64d2ff, #0a84ff 60%, #30b0c7)"
+                        ></i
+                        >Ocean
+                      </button>
+                      <button type="button" class="cz-wp" data-wp="graphite" aria-pressed="false">
+                        <i style="background: linear-gradient(135deg, #9a9fae, #4a4e5a)"></i
+                        >Graphite
+                      </button>
+                      <button type="button" class="cz-wp" data-wp="sunrise" aria-pressed="false">
+                        <i
+                          style="background: linear-gradient(135deg, #ffd60a, #ff9500 55%, #ff6bb5)"
+                        ></i
+                        >Sunrise
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <div
+                class="cz-pane"
+                id="czp-materials"
+                role="tabpanel"
+                aria-labelledby="czt-materials"
+                hidden
+              >
+                <div class="custom-grid">
+                  <section class="group custom-panel" aria-labelledby="customSpatialTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #7048e8" data-icon="sparkle"></span>
+                      <div>
+                        <h2 id="customSpatialTitle">Materials &amp; depth</h2>
+                        <p>Glass, shadow, glow and blur</p>
+                      </div>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualSurface">Material</label
+                      ><select id="visualSurface">
+                        <option value="liquid">Liquid Glass</option>
+                        <option value="depth">Glass + depth</option>
+                        <option value="glass">Glass</option>
+                        <option value="solid">Solid</option>
+                      </select>
+                    </div>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Enable spatial effects</b
+                        ><small>Shadows, layered surfaces and ambient accents</small></span
+                      ><input id="visualEffects" type="checkbox" checked
+                    /></label>
+                    <div class="custom-control">
+                      <label for="visualDepth"
+                        >Depth <output id="visualDepthValue">60%</output></label
+                      ><input id="visualDepth" type="range" min="0" max="100" step="5" value="60" />
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualGlow">Glow <output id="visualGlowValue">35%</output></label
+                      ><input id="visualGlow" type="range" min="0" max="100" step="5" value="35" />
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualBlur"
+                        >Glass blur <output id="visualBlurValue">14px</output></label
+                      ><input id="visualBlur" type="range" min="0" max="20" step="2" value="14" />
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualShadow"
+                        >Shadow intensity <output id="visualShadowValue">55%</output></label
+                      ><input
+                        id="visualShadow"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="5"
+                        value="55"
+                      />
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualBorder"
+                        >Border intensity <output id="visualBorderValue">45%</output></label
+                      ><input
+                        id="visualBorder"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="5"
+                        value="45"
+                      />
+                    </div>
+                  </section>
+                  <section class="group custom-panel" aria-labelledby="customMotionTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #ff9f0a" data-icon="bolt"></span>
+                      <div>
+                        <h2 id="customMotionTitle">Motion &amp; interaction</h2>
+                        <p>Springs, tilt, reflections and haptics</p>
+                      </div>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualMotion">Motion</label
+                      ><select id="visualMotion">
+                        <option value="off">Off</option>
+                        <option value="subtle">Subtle</option>
+                        <option value="balanced">Balanced</option>
+                        <option value="immersive">Immersive</option>
+                      </select>
+                    </div>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Pointer tilt &amp; light</b
+                        ><small
+                          >Wallet passes tilt toward the pointer with a moving reflection</small
+                        ></span
+                      ><input id="visualTilt" type="checkbox" checked
+                    /></label>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Card hover lift</b
+                        ><small>Subtle lift on hover-capable devices</small></span
+                      ><input id="visualHover" type="checkbox" checked
+                    /></label>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Ambient background</b
+                        ><small>Soft, non-interactive background lighting</small></span
+                      ><input id="visualAmbient" type="checkbox" checked
+                    /></label>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Haptic feedback</b
+                        ><small>Short vibration on supported touch devices</small></span
+                      ><input id="visualHaptics" type="checkbox"
+                    /></label>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Sound effects</b
+                        ><small
+                          >Soft clicks, chimes and confirmations across the interface</small
+                        ></span
+                      ><input id="visualSoundEffects" type="checkbox" checked
+                    /></label>
+                  </section>
+                </div>
+              </div>
+
+              <div
+                class="cz-pane"
+                id="czp-wallet"
+                role="tabpanel"
+                aria-labelledby="czt-wallet"
+                hidden
+              >
+                <div class="custom-grid">
+                  <section class="group custom-panel" aria-labelledby="customWalletTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #2b3170" data-icon="folder"></span>
+                      <div>
+                        <h2 id="customWalletTitle">Wallet folder</h2>
+                        <p>The cover that holds your rent passes</p>
+                      </div>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualWalletCover">Cover style</label
+                      ><select id="visualWalletCover">
+                        <option value="folder">Folder</option>
+                        <option value="leather">Leather</option>
+                        <option value="glass">Frosted glass</option>
+                        <option value="none">No cover</option>
+                      </select>
+                    </div>
+                    <div class="custom-control">
+                      <label for="walletFxMode">Unpack animation</label
+                      ><select id="walletFxMode">
+                        <option value="flip180">Enhanced — 180° flip (default)</option>
+                        <option value="flip360">Enhanced — 360° full spin</option>
+                        <option value="classic">Classic — no auto-flip</option>
+                      </select>
+                    </div>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Wallet sound effects</b
+                        ><small>Soft clicks when unpacking and flipping passes</small></span
+                      ><input id="walletFxSound" type="checkbox" checked
+                    /></label>
+                    <div class="custom-control">
+                      <label for="visualWalletTint">Folder colour</label
+                      ><input id="visualWalletTint" type="color" value="#2b3170" />
+                    </div>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Hide balances</b
+                        ><small>Blur amounts across the wallet and dashboard. Alt + B</small></span
+                      ><input id="visualHide" type="checkbox"
+                    /></label>
+                  </section>
+                  <section class="group custom-panel" aria-labelledby="customWidgetsTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #30a46c" data-icon="grid"></span>
+                      <div>
+                        <h2 id="customWidgetsTitle">Dashboard widgets</h2>
+                        <p>Show, hide and reorder Overview sections</p>
+                      </div>
+                    </div>
+                    <div id="visualWidgetList"></div>
+                  </section>
+                </div>
+              </div>
+
+              <div class="cz-pane" id="czp-dock" role="tabpanel" aria-labelledby="czt-dock" hidden>
+                <div class="custom-grid">
+                  <section class="group custom-panel" aria-labelledby="customDockTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #0a84ff" data-icon="grid"></span>
+                      <div>
+                        <h2 id="customDockTitle">Dock &amp; navigation</h2>
+                        <p>Dock behaviour and focus</p>
+                      </div>
+                    </div>
+                    <div class="custom-control">
+                      <label for="visualDock">Dock</label
+                      ><select id="visualDock">
+                        <option value="always">Always visible</option>
+                        <option value="auto">Auto-hide</option>
+                        <option value="off">Off</option>
+                      </select>
+                    </div>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Magnify dock icons</b
+                        ><small>Icons grow as the pointer approaches</small></span
+                      ><input id="visualDockMagnify" type="checkbox" checked
+                    /></label>
+                    <label class="custom-check"
+                      ><span
+                        ><b>Focus mode</b
+                        ><small
+                          >Hide the sidebar and dock for distraction-free work. Alt + F</small
+                        ></span
+                      ><input id="visualFocus" type="checkbox"
+                    /></label>
+                  </section>
+                  <section class="group custom-panel" aria-labelledby="customWinTitle">
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #636366" data-icon="layers"></span>
+                      <div>
+                        <h2 id="customWinTitle">Windows &amp; shortcuts</h2>
+                        <p>Work in floating windows</p>
+                      </div>
+                    </div>
+                    <p class="custom-status" style="margin: 0 0 12px">
+                      Open any module in a movable, resizable window. Window positions are saved on
+                      this device only.
+                    </p>
+                    <div class="custom-actions">
+                      <button
+                        type="button"
+                        class="btn btn-gray"
+                        onclick="document.getElementById('windowManagerTrigger')?.click()"
+                      >
+                        Open module windows</button
+                      ><button
+                        type="button"
+                        class="btn btn-gray"
+                        onclick="document.getElementById('shortcutsDialog')?.showModal()"
+                      >
+                        Keyboard shortcuts
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <div
+                class="cz-pane"
+                id="czp-looks"
+                role="tabpanel"
+                aria-labelledby="czt-looks"
+                hidden
+              >
+                <div class="custom-grid">
+                  <section
+                    class="group custom-panel"
+                    aria-labelledby="customPresetTitle"
+                    style="grid-column: 1/-1"
+                  >
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #4b5563" data-icon="layers"></span>
+                      <div>
+                        <h2 id="customPresetTitle">Looks &amp; presets</h2>
+                        <p>Apply a coordinated visual style</p>
+                      </div>
+                    </div>
+                    <div class="preset-grid">
+                      <button type="button" class="visual-preset" data-visual-preset="liquid">
+                        <span class="preset-swatch aurora"></span><b>Liquid Glass</b
+                        ><small>Apple default · translucent</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="graphite">
+                        <span class="preset-swatch obsidian"></span><b>Apple Graphite</b
+                        ><small>Dark · cool grey</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="sunrise">
+                        <span class="preset-swatch warm"></span><b>Sunrise</b
+                        ><small>Light · warm glow</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="deepSpace">
+                        <span class="preset-swatch deep-space"></span><b>Deep Space</b
+                        ><small>Midnight · luminous blue</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="obsidian">
+                        <span class="preset-swatch obsidian"></span><b>Obsidian</b
+                        ><small>Dark · crisp depth</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="aurora">
+                        <span class="preset-swatch aurora"></span><b>Aurora</b
+                        ><small>Cool glow</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="arctic">
+                        <span class="preset-swatch arctic"></span><b>Arctic Glass</b
+                        ><small>Bright · airy</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="minimal">
+                        <span class="preset-swatch minimal"></span><b>Minimal</b
+                        ><small>Quiet surfaces</small>
+                      </button>
+                      <button type="button" class="visual-preset" data-visual-preset="warm">
+                        <span class="preset-swatch warm"></span><b>Warm Leather</b
+                        ><small>Warm · understated</small>
+                      </button>
+                    </div>
+                    <h3 class="group-title" style="margin: 18px 0 8px; font-size: 13px">
+                      Your saved looks
+                    </h3>
+                    <div
+                      id="savedVisualPresets"
+                      class="preset-grid"
+                      aria-label="Your saved visual presets"
+                    ></div>
+                  </section>
+                </div>
+              </div>
+
+              <div
+                class="cz-pane"
+                id="czp-sound"
+                role="tabpanel"
+                aria-labelledby="czt-sound"
+                hidden
+              >
+                <div class="custom-grid">
+                  <section
+                    class="group custom-panel"
+                    aria-labelledby="customSfxTitle"
+                    style="grid-column: 1/-1"
+                  >
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #5b8cff" data-icon="bolt"></span>
+                      <div>
+                        <h2 id="customSfxTitle">Interface sounds</h2>
+                        <p>
+                          Upload your own audio (mp3, wav, m4a, ogg — up to 2 MB each). Leave a slot
+                          empty to use the built-in synthesized sound.
+                        </p>
+                      </div>
+                    </div>
+                    <label
+                      class="custom-check"
+                      style="
+                        border-bottom: 1px solid var(--sep);
+                        padding-bottom: 12px;
+                        margin-bottom: 6px;
+                      "
+                    >
+                      <span
+                        ><b>Enable interface sounds</b
+                        ><small>Toggle all feedback sounds on or off</small></span
+                      >
+                      <input id="visualSoundEffectsDup" type="checkbox" checked />
+                    </label>
+                    <div class="cz-sound-grid" id="czSoundGrid"></div>
+                    <p class="foot" style="margin: 14px 4px 0">
+                      Custom audio is stored only in this browser's local database — nothing is
+                      uploaded to a server.
+                    </p>
+                  </section>
+
+                  <section
+                    class="group custom-panel"
+                    aria-labelledby="customMusicTitle"
+                    style="grid-column: 1/-1"
+                  >
+                    <div class="custom-panel-head">
+                      <span class="tile" style="background: #9a7cff" data-icon="sparkle"></span>
+                      <div>
+                        <h2 id="customMusicTitle">Background music</h2>
+                        <p>Loop a track while you work. Playback stops when the tab is hidden.</p>
+                      </div>
+                    </div>
+                    <div class="cz-music-panel">
+                      <div class="cz-music-player">
+                        <div class="cz-music-art" id="czMusicArt">
+                          <span data-icon="sparkle"></span>
+                        </div>
+                        <div class="cz-music-meta">
+                          <b id="czMusicName">No track loaded</b>
+                          <small id="czMusicHint">Upload an audio file to begin</small>
+                        </div>
+                        <div class="cz-music-controls">
+                          <button
+                            type="button"
+                            id="czMusicToggle"
+                            aria-label="Play or pause music"
+                            title="Play / pause"
+                          >
+                            <span data-icon="bolt"></span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="cz-music-volume">
+                        <label for="czMusicVolume"
+                          >Music volume <output id="czMusicVolumeValue">35%</output></label
+                        >
+                        <input
+                          id="czMusicVolume"
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="1"
+                          value="35"
+                        />
+                      </div>
+                      <div class="cz-music-volume">
+                        <label for="czSfxVolume"
+                          >Interface sounds volume <output id="czSfxVolumeValue">70%</output></label
+                        >
+                        <input
+                          id="czSfxVolume"
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="1"
+                          value="70"
+                        />
+                      </div>
+                      <div class="cz-music-actions">
+                        <label class="btn btn-primary btn-sm"
+                          >Upload music<input
+                            id="czMusicUpload"
+                            type="file"
+                            accept="audio/*"
+                            hidden
+                        /></label>
+                        <button type="button" class="btn btn-gray btn-sm" id="czMusicClear">
+                          Remove track
+                        </button>
+                        <button type="button" class="btn btn-gray btn-sm" id="czSoundsClearAll">
+                          Reset all custom sounds
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+                  <section class="intro-settings" aria-labelledby="introSettingsTitle">
+                    <div class="intro-settings-head">
+                      <span class="tile" style="background: #2878d0" aria-hidden="true">✦</span>
+                      <div>
+                        <h3 id="introSettingsTitle">Entrance &amp; playback</h3>
+                        <p>
+                          Customize the launch screen motion and whether your uploaded background
+                          track should start automatically.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="intro-setting-row">
+                      <div class="intro-setting-copy">
+                        <b>Entrance animations</b
+                        ><small
+                          >Enable or disable motion on the launch screen. Your system Reduce Motion
+                          preference is always respected.</small
+                        >
+                      </div>
+                      <input
+                        class="intro-pill-switch"
+                        id="introAnimationsEnabled"
+                        type="checkbox"
+                        role="switch"
+                        aria-label="Enable entrance animations"
+                        checked
+                      />
+                    </div>
+                    <div class="intro-custom-grid" id="introAnimationOptions">
+                      <div class="intro-field">
+                        <label for="introAnimationStyle">Entrance style</label
+                        ><select id="introAnimationStyle">
+                          <option value="original">Original cinematic</option>
+                          <option value="fade">Soft fade</option>
+                          <option value="zoom">Zoom in</option>
+                          <option value="slide">Slide up</option>
+                          <option value="off">No animation</option>
+                        </select>
+                      </div>
+                      <div class="intro-field">
+                        <label for="introAnimationDuration"
+                          >Animation duration
+                          <output id="introAnimationDurationValue">800 ms</output></label
+                        ><input
+                          id="introAnimationDuration"
+                          type="range"
+                          min="300"
+                          max="1600"
+                          step="100"
+                          value="800"
+                        />
+                      </div>
+                    </div>
+                    <div class="intro-video-settings" aria-labelledby="introVideoTitle">
+                      <div class="intro-video-heading">
+                        <b id="introVideoTitle">Entrance video</b
+                        ><small
+                          >Use a video file from your device or a direct web link. Videos play muted
+                          in the background for compatibility with mobile browsers.</small
+                        >
+                      </div>
+                      <div class="intro-video-actions">
+                        <label class="btn btn-tint btn-sm intro-video-upload"
+                          >Upload video<input
+                            id="introVideoUpload"
+                            type="file"
+                            accept="video/*"
+                            hidden
+                        /></label>
+                        <span id="introVideoFileName" class="intro-video-filename"
+                          >No custom video selected</span
+                        >
+                      </div>
+                      <div class="intro-video-linkrow">
+                        <label for="introVideoUrl">Video web link</label
+                        ><input
+                          id="introVideoUrl"
+                          type="url"
+                          inputmode="url"
+                          placeholder="https://example.com/entrance.mp4"
+                          autocomplete="url"
+                        /><button
+                          type="button"
+                          class="btn btn-primary btn-sm"
+                          id="introVideoUseUrl"
+                        >
+                          Use link
+                        </button>
+                      </div>
+                      <div class="intro-video-actions">
+                        <button type="button" class="btn btn-gray btn-sm" id="introVideoRemove">
+                          Remove custom video</button
+                        ><span
+                          id="introVideoStatus"
+                          class="intro-video-status"
+                          role="status"
+                          aria-live="polite"
+                          >The original animated entrance is used until you choose a video.</span
+                        >
+                      </div>
+                    </div>
+                    <div class="intro-launch-sound" aria-labelledby="introLaunchSoundTitle">
+                      <div class="intro-video-heading">
+                        <b id="introLaunchSoundTitle">Launch screen sound</b
+                        ><small
+                          >Choose a built-in sound template, upload your own audio, or use a direct
+                          audio URL. Launch audio is separate from background music.</small
+                        >
+                      </div>
+                      <div class="intro-setting-row">
+                        <div class="intro-setting-copy">
+                          <b>Play launch sound</b
+                          ><small
+                            >Play the selected sound while the launch screen is shown. Browser
+                            autoplay restrictions may require a tap.</small
+                          >
+                        </div>
+                        <input
+                          class="intro-pill-switch"
+                          id="launchSoundEnabled"
+                          type="checkbox"
+                          role="switch"
+                          aria-label="Enable launch screen sound"
+                        />
+                      </div>
+                      <div class="intro-custom-grid">
+                        <div class="intro-field">
+                          <label for="launchSoundTemplate">Sound template</label
+                          ><select id="launchSoundTemplate">
+                            <option value="soft-chime">Soft Chime</option>
+                            <option value="glass-bell">Glass Bell</option>
+                            <option value="warm-rise">Warm Rise</option>
+                            <option value="digital-pulse">Digital Pulse</option>
+                            <option value="custom">My uploaded / linked audio</option>
+                            <option value="none">No sound</option>
+                          </select>
+                        </div>
+                        <div class="intro-field">
+                          <label for="launchSoundVolume"
+                            >Launch sound volume
+                            <output id="launchSoundVolumeValue">45%</output></label
+                          ><input
+                            id="launchSoundVolume"
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="5"
+                            value="45"
+                          />
+                        </div>
+                      </div>
+                      <div class="intro-video-actions">
+                        <label class="btn btn-tint btn-sm intro-video-upload"
+                          >Upload sound<input
+                            id="launchSoundUpload"
+                            type="file"
+                            accept="audio/*"
+                            hidden /></label
+                        ><span id="launchSoundFileName" class="intro-video-filename"
+                          >Built-in sound template selected</span
+                        ><button type="button" class="btn btn-gray btn-sm" id="launchSoundRemove">
+                          Remove custom sound
+                        </button>
+                      </div>
+                      <div class="intro-video-linkrow">
+                        <label for="launchSoundUrl">Audio web link</label
+                        ><input
+                          id="launchSoundUrl"
+                          type="url"
+                          inputmode="url"
+                          placeholder="https://example.com/launch.mp3"
+                          autocomplete="url"
+                        /><button
+                          type="button"
+                          class="btn btn-primary btn-sm"
+                          id="launchSoundUseUrl"
+                        >
+                          Use link
+                        </button>
+                      </div>
+                      <div class="intro-video-actions">
+                        <button type="button" class="btn btn-tint btn-sm" id="launchSoundPreview">
+                          Preview launch sound</button
+                        ><span
+                          id="launchSoundStatus"
+                          class="intro-video-status"
+                          role="status"
+                          aria-live="polite"
+                          >Choose a template or add custom audio.</span
+                        >
+                      </div>
+                    </div>
+                    <div class="intro-setting-row">
+                      <div class="intro-setting-copy">
+                        <b>Automatically play music</b
+                        ><small
+                          >Try to resume your saved background track on launch. Browsers may require
+                          one tap before audio can start.</small
+                        >
+                      </div>
+                      <input
+                        class="intro-pill-switch"
+                        id="autoPlayMusicEnabled"
+                        type="checkbox"
+                        role="switch"
+                        aria-label="Automatically play background music"
+                      />
+                    </div>
+                    <div
+                      class="intro-status"
+                      id="introSettingsStatus"
+                      role="status"
+                      aria-live="polite"
+                    >
+                      Settings are saved on this device.
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px">
+                      <button type="button" class="btn btn-tint btn-sm" id="introPreviewButton">
+                        Preview entrance</button
+                      ><button type="button" class="btn btn-gray btn-sm" id="introResetButton">
+                        Reset entrance settings
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <div class="cz-bar" role="group" aria-label="Apply or cancel visual changes">
+                <button type="button" class="btn btn-primary" id="visualApplyChanges">
+                  Apply changes
+                </button>
+                <button type="button" class="btn btn-gray" id="visualDiscardChanges">
+                  Cancel preview
+                </button>
+                <span id="visualDraftState" class="custom-status" role="status" aria-live="polite"
+                  >Saved appearance</span
+                >
+                <span class="grow"></span>
+                <button type="button" class="btn btn-gray btn-sm" id="visualSavePreset">
+                  Save as preset
+                </button>
+                <button type="button" class="btn btn-gray btn-sm" id="visualExport">Export</button>
+                <button type="button" class="btn btn-gray btn-sm" id="visualImport">Import</button>
+                <input id="visualImportFile" type="file" accept="application/json,.json" hidden />
+                <button type="button" class="btn btn-gray btn-sm" id="visualRecommended">
+                  Recommended performance
+                </button>
+                <button type="button" class="btn btn-gray btn-sm" id="visualReset">
+                  Reset visual settings
+                </button>
+              </div>
+              <p
+                id="visualSettingsStatus"
+                class="custom-status"
+                role="status"
+                aria-live="polite"
+                style="margin-top: 8px"
+              >
+                Visual preferences are saved separately from business records.
+              </p>
+            </section>
+
+            <button
+              type="button"
+              class="about-apple"
+              data-action="replay-launch"
+              aria-label="PropertyOS, replay launch screen"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-top: 26px;
+                padding: 8px;
+                width: 100%;
+                text-align: left;
+                border-radius: 14px;
+              "
+            >
+              <span class="apple-tile" aria-hidden="true"><i class="apple-mark"></i></span>
+              <span style="display: block; min-width: 0"
+                ><b
+                  style="display: block; font-weight: 600; font-size: 15px; letter-spacing: -0.02em"
+                  >PropertyOS</b
+                ><small style="display: block; color: var(--label-2); font-size: 12px"
+                  >Tap to replay the launch screen</small
+                ></span
+              >
+            </button>
+          </section>
+
+          <!-- ============ SETTINGS ============ -->
+          <section class="page" id="settings" data-title="Settings">
+            <h1 class="large-title">Settings</h1>
+            <h2 class="group-title" style="margin-top: 0">Workspace identity</h2>
+            <p class="settings-intro">
+              Make PropertyOS feel like your own workspace. Changes are saved in this browser and
+              applied to the app interface and supported documents.
+            </p>
+            <form id="brandForm" class="settings-card form">
+              <div class="settings-preview">
+                <span class="settings-logo-preview" id="brandLogoPreview">P</span>
+                <div class="row-main">
+                  <b id="brandPreviewName">PropertyOS</b>
+                  <p class="row-sub">Live brand preview</p>
+                </div>
+              </div>
+              <div class="row">
+                <label for="brandName">Workspace name</label
+                ><input id="brandName" maxlength="80" placeholder="Your property group" />
+              </div>
+              <div class="row">
+                <label for="brandLogo">Logo image URL</label
+                ><input id="brandLogo" type="url" placeholder="https://… or upload below" />
+              </div>
+              <div class="row">
+                <label for="brandLogoFile">Upload logo</label
+                ><input
+                  id="brandLogoFile"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                />
+              </div>
+              <p class="settings-help">
+                Use a square PNG, JPG, WebP or GIF. Uploaded logos are stored locally in this
+                browser.
+              </p>
+              <div class="row">
+                <label for="brandAccent">Brand accent</label
+                ><input id="brandAccent" type="color" value="#0071e3" />
+              </div>
+              <div class="settings-actions">
+                <button type="submit" class="btn btn-primary">Save branding</button
+                ><button type="button" class="btn btn-gray" id="brandReset">Reset branding</button>
+              </div>
+              <div class="brand-launch-panel">
+                <div class="brand-launch-heading">
+                  <div>
+                    <h3>Launch screen identity</h3>
+                    <p>
+                      Fully customise the opening screen shown when PropertyOS starts. Changes
+                      preview immediately and are saved on this device.
+                    </p>
+                  </div>
+                  <span class="brand-launch-glyph">✦</span>
+                </div>
+                <div class="brand-launch-preview" id="launchBrandMiniPreview">
+                  <span class="brand-launch-preview-mark" id="launchBrandMiniMark">P</span
+                  ><span
+                    ><b id="launchBrandMiniTitle">PropertyOS</b
+                    ><small id="launchBrandMiniSubtitle">Your property workspace</small></span
+                  >
+                </div>
+                <div class="brand-launch-grid">
+                  <div class="brand-launch-field">
+                    <label for="launchBrandTitle">Launch title</label
+                    ><input id="launchBrandTitle" maxlength="80" placeholder="Your company name" />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandSubtitle">Tagline / subtitle</label
+                    ><input
+                      id="launchBrandSubtitle"
+                      maxlength="140"
+                      placeholder="Your property workspace"
+                    />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandLogoUrl">Launch logo URL</label
+                    ><input id="launchBrandLogoUrl" type="url" placeholder="https://… (optional)" />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandLogoFile">Upload launch logo</label
+                    ><input
+                      id="launchBrandLogoFile"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
+                    />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandBgImageFile">Background image</label
+                    ><input
+                      id="launchBrandBgImageFile"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                    />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandBgUrl">Background image URL</label
+                    ><input id="launchBrandBgUrl" type="url" placeholder="https://… (optional)" />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandBg1">Background colour 1</label
+                    ><input id="launchBrandBg1" type="color" value="#07111f" />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandBg2">Background colour 2</label
+                    ><input id="launchBrandBg2" type="color" value="#152b4d" />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandTitleColor">Title colour</label
+                    ><input id="launchBrandTitleColor" type="color" value="#f5f7ff" />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandAccent">Launch accent</label
+                    ><input id="launchBrandAccent" type="color" value="#4ca3ff" />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandFont">Typography</label
+                    ><select id="launchBrandFont">
+                      <option value="system">System / SF style</option>
+                      <option value="rounded">Rounded</option>
+                      <option value="serif">Editorial serif</option>
+                      <option value="mono">Monospaced</option>
+                    </select>
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandLayout">Logo layout</label
+                    ><select id="launchBrandLayout">
+                      <option value="stack">Centered stack</option>
+                      <option value="horizontal">Horizontal lockup</option>
+                      <option value="minimal">Minimal (no logo tile)</option>
+                    </select>
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandLogoSize"
+                      >Logo size <output id="launchBrandLogoSizeValue">120 px</output></label
+                    ><input
+                      id="launchBrandLogoSize"
+                      type="range"
+                      min="56"
+                      max="220"
+                      step="4"
+                      value="148"
+                    />
+                  </div>
+                  <div class="brand-launch-field">
+                    <label for="launchBrandTitleSize"
+                      >Title size <output id="launchBrandTitleSizeValue">48 px</output></label
+                    ><input
+                      id="launchBrandTitleSize"
+                      type="range"
+                      min="24"
+                      max="76"
+                      step="2"
+                      value="48"
+                    />
+                  </div>
+                </div>
+                <div class="brand-launch-toggles">
+                  <label
+                    ><input id="launchBrandShowSubtitle" type="checkbox" checked /> Show
+                    subtitle</label
+                  ><label
+                    ><input id="launchBrandShowOrbits" type="checkbox" checked /> Show orbit
+                    effects</label
+                  ><label
+                    ><input id="launchBrandShowTile" type="checkbox" checked /> Show logo
+                    tile</label
+                  >
+                </div>
+                <div class="settings-actions">
+                  <button type="button" class="btn btn-primary" id="launchBrandSave">
+                    Save launch branding</button
+                  ><button type="button" class="btn btn-tint" id="launchBrandPreview">
+                    Preview launch screen</button
+                  ><button type="button" class="btn btn-gray" id="launchBrandReset">
+                    Reset launch screen
+                  </button>
+                </div>
+                <p class="settings-help" id="launchBrandStatus" role="status">
+                  Launch screen branding is stored locally in this browser. Your existing entrance
+                  video and sound settings remain separate.
+                </p>
+              </div>
+            </form>
+
+            <h2 class="settings-section-title">Logged-in user</h2>
+            <p class="settings-intro">
+              Edit the name and contact details shown for the current workspace user. This is a
+              local profile, not an authentication or password change.
+            </p>
+            <form id="userProfileForm" class="settings-card form">
+              <div class="row">
+                <label for="profileName">Full name</label
+                ><input
+                  id="profileName"
+                  maxlength="80"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+              <div class="row">
+                <label for="profileRole">Role / title</label
+                ><input id="profileRole" maxlength="80" placeholder="Workspace admin" />
+              </div>
+              <div class="row">
+                <label for="profileEmail">Email</label
+                ><input
+                  id="profileEmail"
+                  type="email"
+                  maxlength="160"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div class="row">
+                <label for="profilePhone">Phone</label
+                ><input
+                  id="profilePhone"
+                  type="tel"
+                  maxlength="32"
+                  autocomplete="tel"
+                  placeholder="Contact number"
+                />
+              </div>
+              <div class="settings-actions">
+                <button type="submit" class="btn btn-primary">Save user details</button>
+              </div>
+            </form>
+
+            <h2 class="settings-section-title">Property details</h2>
+            <p class="settings-intro">
+              Choose a property to update its name, type, address, unit count, cover image and short
+              logo text. Tenant records linked by property name are updated when you rename it.
+            </p>
+            <form id="propertySettingsForm" class="settings-card form">
+              <div class="row">
+                <label for="settingsPropertySelect">Property</label
+                ><select id="settingsPropertySelect" required>
+                  <option value="">Choose a property…</option>
+                </select>
+              </div>
+              <div class="row">
+                <label for="settingsPropertyName">Property name</label
+                ><input id="settingsPropertyName" maxlength="100" required />
+              </div>
+              <div class="row">
+                <label for="settingsPropertyType">Property type</label
+                ><select id="settingsPropertyType">
+                  <option>Apartment</option>
+                  <option>Villa</option>
+                  <option>House</option>
+                  <option>Commercial</option>
+                  <option>PG / Hostel</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="row">
+                <label for="settingsPropertyAddress">Address</label
+                ><input id="settingsPropertyAddress" maxlength="240" required />
+              </div>
+              <div class="row">
+                <label for="settingsPropertyUnits">Total units</label
+                ><input
+                  id="settingsPropertyUnits"
+                  type="number"
+                  min="0"
+                  max="100000"
+                  step="1"
+                  required
+                />
+              </div>
+              <div class="row">
+                <label for="settingsPropertyImage">Cover image URL</label
+                ><input id="settingsPropertyImage" type="url" placeholder="https://…" />
+              </div>
+              <div class="row">
+                <label for="settingsPropertyLogo">Logo text / initials</label
+                ><input id="settingsPropertyLogo" maxlength="48" placeholder="e.g. SA" />
+              </div>
+              <div class="settings-actions">
+                <button type="submit" class="btn btn-primary">Save property details</button
+                ><button type="button" class="btn btn-gray" id="propertySettingsOpen">
+                  Open portfolio
+                </button>
+              </div>
+            </form>
+
+            <h2 class="group-title">Appearance</h2>
+            <div class="group">
+              <div class="row">
+                <span class="row-main">Theme</span>
+                <div class="seg" id="themeSeg" role="radiogroup" aria-label="Theme">
+                  <button role="radio" data-action="theme" data-value="system">Automatic</button>
+                  <button role="radio" data-action="theme" data-value="light">Light</button>
+                  <button role="radio" data-action="theme" data-value="dark">Dark</button>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="group-title">Regional &amp; financial preferences</h2>
+            <div class="group form">
+              <div class="row">
+                <label for="currencyCode">Display currency</label
+                ><select id="currencyCode" style="max-width: 180px">
+                  <option value="INR">INR · ₹ Rupee</option>
+                  <option value="USD">USD · $ US Dollar</option>
+                  <option value="GBP">GBP · £ Pound</option>
+                  <option value="EUR">EUR · € Euro</option>
+                </select>
+              </div>
+              <div class="row">
+                <label for="dateFormat">Date display</label
+                ><select id="dateFormat" style="max-width: 180px">
+                  <option value="DD MMM YYYY">DD MMM YYYY</option>
+                  <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                  <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                  <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                </select>
+              </div>
+            </div>
+
+            <h2 class="group-title">Rent &amp; utility defaults</h2>
+            <div class="group form">
+              <div class="row">
+                <label for="defaultRent">Default monthly rent</label
+                ><input id="defaultRent" type="number" min="0" step="1" style="max-width: 140px" />
+              </div>
+              <div class="row">
+                <label for="defaultDeposit">Default security deposit</label
+                ><input
+                  id="defaultDeposit"
+                  type="number"
+                  min="0"
+                  step="1"
+                  style="max-width: 140px"
+                />
+              </div>
+              <div class="row">
+                <label for="defaultElecRate">Default electricity rate</label
+                ><input
+                  id="defaultElecRate"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  inputmode="decimal"
+                  value="8"
+                  style="max-width: 120px"
+                />
+              </div>
+              <div class="row">
+                <label for="defaultWater">Default water charges</label
+                ><input id="defaultWater" type="number" min="0" step="1" style="max-width: 140px" />
+              </div>
+              <div class="row">
+                <label for="lateFee">Default late fee</label
+                ><input id="lateFee" type="number" min="0" step="1" style="max-width: 140px" />
+              </div>
+              <div class="row">
+                <label for="graceDays">Late-fee grace (days)</label
+                ><input
+                  id="graceDays"
+                  type="number"
+                  min="0"
+                  max="90"
+                  step="1"
+                  style="max-width: 100px"
+                />
+              </div>
+            </div>
+
+            <h2 class="group-title">Invoice &amp; payment preferences</h2>
+            <div class="group form">
+              <div class="row">
+                <label for="invoicePrefix">Invoice prefix</label
+                ><input
+                  id="invoicePrefix"
+                  maxlength="12"
+                  placeholder="INV"
+                  style="max-width: 140px"
+                />
+              </div>
+              <div class="row">
+                <label for="paymentInstructions">Payment instructions</label
+                ><textarea
+                  id="paymentInstructions"
+                  rows="2"
+                  maxlength="500"
+                  placeholder="Instructions printed on statements"
+                ></textarea>
+              </div>
+              <div class="row">
+                <label for="defaultUpi">Workspace UPI ID</label
+                ><input
+                  id="defaultUpi"
+                  maxlength="100"
+                  placeholder="name@bank"
+                  style="max-width: 220px"
+                />
+              </div>
+            </div>
+
+            <h2 class="group-title">Tenant &amp; record controls</h2>
+            <div class="group form">
+              <div class="row">
+                <span class="row-main"
+                  ><b>Tenant records</b
+                  ><small
+                    >Edit names, contact details, rent, deposit, meter readings, UPI details and
+                    rent-pass settings from the Tenants page.</small
+                  ></span
+                ><button type="button" class="btn btn-tint" data-action="manage-tenants">
+                  Manage tenants
+                </button>
+              </div>
+              <div class="row">
+                <span class="row-main"
+                  ><b>Deletion safety</b
+                  ><small
+                    >Archiving hides a tenant but preserves linked invoices, payments, deposits and
+                    leases. Restore archived records from Archive &amp; recovery.</small
+                  ></span
+                ><span class="tag orange">Confirm first</span>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-primary" data-action="save-record-settings">
+                  Save all preferences</button
+                ><button type="button" class="btn btn-tint" data-action="reset-preferences">
+                  Reset preferences
+                </button>
+              </div>
+            </div>
+
+            <h2 class="group-title">Archive &amp; recovery</h2>
+            <div class="group">
+              <div class="row">
+                <span class="tile" style="background: #636366"
+                  ><span data-icon="archive"></span
+                ></span>
+                <div class="row-main">
+                  <p class="row-title">Recoverable records</p>
+                  <p class="row-sub">
+                    Archive hides records from active lists without removing linked financial
+                    history.
+                  </p>
+                </div>
+                <span class="tag" id="archiveCount">0</span>
+              </div>
+              <div id="archiveBinRows"></div>
+            </div>
+            <p class="foot">
+              Archived items remain in this browser until permanently deleted or removed by
+              resetting the demo. Export a backup before permanent deletion.
+            </p>
+
+            <h2 class="group-title">Reliability &amp; audit</h2>
+            <div class="group">
+              <div class="row">
+                <div class="row-main">
+                  <p class="row-title">Local recovery snapshots</p>
+                  <p class="row-sub">
+                    Create a point-in-time copy in this browser before major changes. The newest
+                    five snapshots are retained.
+                  </p>
+                </div>
+                <button class="btn btn-primary" data-action="create-snapshot">
+                  Create snapshot
+                </button>
+              </div>
+              <div class="row">
+                <div class="row-main">
+                  <p class="row-title">Recovery snapshots</p>
+                  <p class="row-sub" id="snapshotStatus">No local snapshots yet.</p>
+                </div>
+                <button class="btn btn-gray" data-action="refresh-snapshots">Refresh</button>
+              </div>
+              <div id="snapshotRows"></div>
+              <div class="row">
+                <div class="row-main">
+                  <p class="row-title">Change history</p>
+                  <p class="row-sub">
+                    Search recent locally recorded events and export them for review.
+                  </p>
+                </div>
+                <button class="btn btn-gray" data-action="export-audit">Export audit CSV</button>
+              </div>
+              <label class="search" style="margin: 8px 0 12px; width: 100%; max-width: none"
+                ><span data-icon="search"></span
+                ><input
+                  id="auditSearch"
+                  type="search"
+                  placeholder="Search action, record or details…"
+                  aria-label="Search audit history"
+              /></label>
+              <div id="auditHistoryRows"></div>
+            </div>
+
+            <h2 class="group-title">Data</h2>
+            <div class="group">
+              <button class="row row-btn" data-action="export">
+                <span class="row-main">Export verified backup</span
+                ><span class="chev" data-icon="download"></span>
+              </button>
+              <label class="row row-btn" style="cursor: pointer"
+                ><span class="row-main">Validate &amp; restore backup</span
+                ><span class="chev" data-icon="chev"></span>
+                <input
+                  type="file"
+                  id="importFile"
+                  accept=".json,application/json"
+                  style="position: absolute; opacity: 0; pointer-events: none"
+                  tabindex="-1"
+              /></label>
+              <div class="row">
+                <span class="tile" style="background: #248a3d">✓</span>
+                <div class="row-main">
+                  <p class="row-title" id="backupStatusTitle">Backup checks ready</p>
+                  <p class="row-sub" id="backupStatusText">
+                    New backups include a format version, record counts and an integrity checksum.
+                    Older plain-JSON backups remain supported with a warning.
+                  </p>
+                </div>
+              </div>
+              <button class="row row-btn danger" data-action="reset">
+                <span class="row-main">Reset demo data</span>
+              </button>
+            </div>
+            <p class="foot">
+              This single-file edition stores data in this browser only. It has no server-side
+              accounts, tenant login, cloud sync, secure file storage, payment verification or
+              background scheduler. Export backups regularly.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Persistent desktop dock: shortcuts into existing PropertyOS pages -->
+    <div class="os-dock-wrap">
+      <nav class="os-dock" aria-label="PropertyOS dock">
+        <button class="dock-item" data-nav data-action="tab" data-tab="overview" title="Overview">
+          <span class="dock-glyph"><span data-icon="grid"></span></span
+          ><span class="dock-label">Overview</span>
+        </button>
+        <button class="dock-item" data-nav data-action="tab" data-tab="wallet" title="Wallet">
+          <span class="dock-glyph"><span data-icon="wallet"></span></span
+          ><span class="dock-label">Wallet</span>
+        </button>
+        <button class="dock-item" data-nav data-action="tab" data-tab="tenants" title="Tenants">
+          <span class="dock-glyph"><span data-icon="people"></span></span
+          ><span class="dock-label">Tenants</span>
+        </button>
+        <button class="dock-item" data-nav data-action="tab" data-tab="ledger" title="Payments">
+          <span class="dock-glyph"><span data-icon="rupee"></span></span
+          ><span class="dock-label">Payments</span>
+        </button>
+        <span class="dock-separator" aria-hidden="true"></span>
+        <button
+          class="dock-item"
+          data-nav
+          data-action="tab"
+          data-tab="properties"
+          title="Properties"
+        >
+          <span class="dock-glyph"><span data-icon="home"></span></span
+          ><span class="dock-label">Properties</span>
+        </button>
+        <button
+          class="dock-item"
+          data-nav
+          data-action="tab"
+          data-tab="operations"
+          title="Operations"
+        >
+          <span class="dock-glyph"><span data-icon="briefcase"></span></span
+          ><span class="dock-label">Operations</span>
+        </button>
+        <button class="dock-item" data-nav data-action="tab" data-tab="reports" title="Reports">
+          <span class="dock-glyph"><span data-icon="chart"></span></span
+          ><span class="dock-label">Reports</span>
+        </button>
+        <span class="dock-separator" aria-hidden="true"></span>
+        <button class="dock-item" data-nav data-action="tab" data-tab="settings" title="Settings">
+          <span class="dock-glyph"><span data-icon="sliders"></span></span
+          ><span class="dock-label">Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile tab bar -->
+    <nav class="tabbar" aria-label="Main">
+      <button class="tab" data-nav data-action="tab" data-tab="overview">
+        <span data-icon="grid"></span>Overview
+      </button>
+      <button class="tab" data-nav data-action="tab" data-tab="wallet">
+        <span data-icon="wallet"></span>Wallet
+      </button>
+      <button class="tab" data-nav data-action="tab" data-tab="tenants">
+        <span data-icon="people"></span>Tenants
+      </button>
+      <button class="tab" data-nav data-action="tab" data-tab="ledger">
+        <span data-icon="rupee"></span>Payments
+      </button>
+      <button
+        class="tab"
+        data-nav
+        data-action="tab"
+        data-tab="more"
+        data-covers="more studio batch settings properties operations reports automation"
+      >
+        <span data-icon="ellipsis"></span>More
+      </button>
+    </nav>
+
+    <!-- New tenant sheet -->
+    <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+      <form id="tenantForm" autocomplete="off">
+        <div class="sheet-bar">
+          <button type="button" class="btn-text" data-action="close-sheet">Cancel</button>
+          <h2 id="sheetTitle">New tenant</h2>
+          <button type="submit" class="btn-text strong">Add</button>
+        </div>
+        <div class="sheet-body">
+          <div class="group form">
+            <div class="row">
+              <label for="nName">Name</label
+              ><input id="nName" required placeholder="Vikram Malhotra" autofocus />
+            </div>
+            <div class="row">
+              <label for="nProp">Property</label
+              ><input id="nProp" required placeholder="Sunrise Apartments" />
+            </div>
+            <div class="row">
+              <label for="nUnit">Unit</label><input id="nUnit" required placeholder="Room 01" />
+            </div>
+          </div>
+          <div class="group form">
+            <div class="row">
+              <label for="nRent">Monthly rent (₹)</label
+              ><input
+                id="nRent"
+                type="number"
+                min="0"
+                inputmode="numeric"
+                required
+                placeholder="12000"
+              />
+            </div>
+            <div class="row">
+              <label for="nDeposit">Security deposit (₹)</label
+              ><input
+                id="nDeposit"
+                type="number"
+                min="0"
+                inputmode="numeric"
+                required
+                placeholder="24000"
+              />
+            </div>
+          </div>
+          <div class="group form">
+            <div class="row">
+              <label for="nUpi">UPI ID</label
+              ><input
+                id="nUpi"
+                required
+                placeholder="vikram@upi"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="row">
+              <label for="nPhone">WhatsApp number</label
+              ><input id="nPhone" type="tel" required placeholder="98765 43210" inputmode="tel" />
+            </div>
+          </div>
+          <p class="foot" style="margin: 0 16px">
+            New passes start as Rent due with a zero meter reading. You can change both in Pass
+            studio.
+          </p>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Spatial Studio -->
+    <div
+      class="spatial-studio-backdrop"
+      id="spatialStudioBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="spatialStudioTitle"
+    >
+      <section class="spatial-studio">
+        <div class="spatial-studio-head">
+          <div>
+            <p class="dash-eyebrow">PERSONALIZE YOUR SPACE</p>
+            <h2 id="spatialStudioTitle">Spatial Wallet Studio</h2>
+            <p class="sp-studio-help" style="margin-top: 6px">
+              Design your portfolio deck with presets, materials, motion, images and saved themes.
+              Changes save in this browser.
+            </p>
+          </div>
+          <button
+            class="icon-btn"
+            data-action="close-spatial-studio"
+            aria-label="Close Appearance Studio"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="sp-studio-grid">
+          <div class="sp-studio-field">
+            <label for="spStudioProperty">Property to customize</label
+            ><select id="spStudioProperty"></select>
+            <p class="sp-studio-help">Choose a property to edit its cover image and brand mark.</p>
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioLogo">Card brand / logo text</label
+            ><input
+              id="spStudioLogo"
+              type="text"
+              maxlength="48"
+              placeholder="Property initials or brand"
+            />
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioImageUrl">Cover image URL</label
+            ><input
+              id="spStudioImageUrl"
+              type="url"
+              placeholder="https://example.com/property.jpg"
+            />
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioUpload">Or upload a cover photo</label
+            ><input id="spStudioUpload" type="file" accept="image/*" />
+            <p class="sp-studio-help">Images must be 1.2 MB or smaller for safe browser storage.</p>
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioAccent">Glow / accent color</label
+            ><input id="spStudioAccent" type="color" value="#2997ff" />
+            <div class="sp-studio-preview" id="spStudioPreview">
+              <div><b>PropertyOS</b><small>Spatial property pass</small></div>
+            </div>
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioBackground">Environment</label
+            ><select id="spStudioBackground">
+              <option value="image">Architectural photo</option>
+              <option value="gradient">Aurora gradient</option>
+              <option value="solid">Midnight solid</option>
+            </select>
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioPreset">Design preset</label
+            ><select id="spStudioPreset">
+              <option value="ocean">Ocean glass</option>
+              <option value="aurora">Aurora violet</option>
+              <option value="forest">Forest estate</option>
+              <option value="champagne">Champagne luxury</option>
+              <option value="graphite">Graphite titanium</option>
+              <option value="rose">Rose quartz</option>
+              <option value="custom">Custom colors</option>
+            </select>
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioMotion">Card motion</label
+            ><select id="spStudioMotion">
+              <option value="float">Gentle floating</option>
+              <option value="still">Still / reduced motion</option>
+              <option value="orbit">Orbit sway</option>
+              <option value="lift">Soft lift</option>
+            </select>
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioStyle">Card material</label
+            ><select id="spStudioStyle">
+              <option value="glass">Glass + glow</option>
+              <option value="solid">Clean solid</option>
+              <option value="blur">Frosted blur</option>
+            </select>
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioGlow"
+              >Glow intensity · <output id="spStudioGlowValue">65%</output></label
+            ><input id="spStudioGlow" type="range" min="0" max="100" value="65" /><label
+              for="spStudioDepth"
+              style="margin-top: 13px"
+              >3D depth · <output id="spStudioDepthValue">70%</output></label
+            ><input id="spStudioDepth" type="range" min="0" max="100" value="70" /><label
+              for="spStudioSpeed"
+              style="margin-top: 13px"
+              >Float duration · <output id="spStudioSpeedValue">6 sec</output></label
+            ><input id="spStudioSpeed" type="range" min="3" max="14" value="6" />
+          </div>
+          <div class="sp-studio-field">
+            <label for="spStudioBgUrl">Custom background URL</label
+            ><input
+              id="spStudioBgUrl"
+              type="url"
+              placeholder="https://example.com/background.jpg"
+            /><label for="spStudioBgUpload" style="margin-top: 12px"
+              >Or upload a background photo</label
+            ><input id="spStudioBgUpload" type="file" accept="image/*" />
+          </div>
+          <section class="theme-gallery">
+            <div class="theme-gallery-head">
+              <h3>Theme Gallery</h3>
+              <p>
+                Save a named look, preview it across your spatial portfolio, or duplicate a theme to
+                create a variation. Property-specific logos stay independent.
+              </p>
+              <div class="theme-swatches" id="savedThemeSwatches">
+                <i style="background: #2997ff"></i><i style="background: #a78bfa"></i
+                ><i style="background: #34d399"></i><i style="background: #d6b46a"></i>
+              </div>
+            </div>
+            <div class="theme-gallery-controls">
+              <div class="sp-studio-field">
+                <label for="savedThemeSelect">Saved themes</label
+                ><select id="savedThemeSelect">
+                  <option value="">Current unsaved look</option>
+                </select>
+              </div>
+              <div class="sp-studio-field">
+                <label for="savedThemeName">Theme name</label
+                ><input
+                  id="savedThemeName"
+                  type="text"
+                  maxlength="40"
+                  placeholder="e.g. Evening Blue"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <div class="theme-gallery-actions">
+              <button class="btn btn-gray" type="button" data-action="theme-preview">
+                Preview selected
+              </button>
+              <button class="btn btn-gray" type="button" data-action="theme-duplicate">
+                Duplicate
+              </button>
+              <button class="btn btn-gray" type="button" data-action="theme-delete">Delete</button>
+              <button class="btn btn-primary" type="button" data-action="theme-save">
+                Save current theme
+              </button>
+            </div>
+            <p class="sp-studio-help" id="themeGalleryStatus" role="status" aria-live="polite">
+              Theme changes preview immediately when selected; save appearance to keep your active
+              look.
+            </p>
+          </section>
+        </div>
+        <div class="sp-studio-actions">
+          <button class="btn btn-gray" data-action="reset-spatial-studio">Reset appearance</button>
+          <button class="btn btn-gray" data-action="close-spatial-studio">Cancel</button>
+          <button class="btn btn-primary" data-action="save-spatial-studio">Save appearance</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Property Detail -->
+    <div
+      class="property-detail-backdrop"
+      id="propertyDetailBackdrop"
+      role="presentation"
+      aria-hidden="true"
+    >
+      <section
+        class="property-detail-panel"
+        id="propertyDetailPanel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pdTitle"
+        tabindex="-1"
+      >
+        <div id="propertyDetailContent"></div>
+      </section>
+    </div>
+
+    <!-- Phase 2 — local command palette; searches built-in page/action labels only. -->
+    <div class="command-overlay" id="commandPaletteOverlay" aria-hidden="true">
+      <section
+        class="command-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="commandPaletteTitle"
+        aria-describedby="commandPaletteHelp"
+      >
+        <div class="command-search-row">
+          <span class="command-search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="commandPaletteInput"
+            class="command-search"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search pages and actions…"
+            aria-label="Search pages and actions"
+            aria-controls="commandPaletteResults"
+            aria-expanded="true"
+          />
+          <span class="command-result-shortcut" id="commandPaletteTitle">ESC</span>
+        </div>
+        <div
+          class="command-results"
+          id="commandPaletteResults"
+          role="listbox"
+          aria-label="Command results"
+        ></div>
+        <div class="command-footer" id="commandPaletteHelp">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>↵</kbd> Open</span
+          ><span><kbd>Esc</kbd> Close</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Phase 3 — module window launcher and minimized-window restore strip -->
+    <dialog
+      class="os-window-launcher"
+      id="osWindowLauncher"
+      aria-labelledby="osWindowLauncherTitle"
+    >
+      <div class="os-window-launcher-head">
+        <div>
+          <h2 id="osWindowLauncherTitle">Open a module window</h2>
+          <p>Open an existing PropertyOS section in a movable workspace window.</p>
+        </div>
+        <button
+          type="button"
+          class="os-window-control"
+          id="osWindowLauncherClose"
+          aria-label="Close window manager"
+        >
+          ×
+        </button>
+      </div>
+      <div class="os-window-launcher-list" id="osWindowLauncherList"></div>
+      <div class="os-window-launch-foot">
+        Windows use the existing page elements and data. Opening a window does not duplicate or
+        reset business records.
+      </div>
+    </dialog>
+    <div
+      class="os-window-minimized-bar"
+      id="osWindowMinimizedBar"
+      aria-label="Minimized windows"
+    ></div>
+
+    <!-- ============================================================
+     SOUND EFFECTS ENGINE
+     ============================================================ -->
+
+    <!-- ============================================================
+     CUSTOM SOUND & MUSIC ENGINE
+     ============================================================ -->
+
+    <script src="app.js"></script>
+  </body>
+</html>
