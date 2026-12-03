@@ -1,0 +1,34 @@
+/* Sign-in, set-up, invite and receipt-verification screens. Same tokens as styles.css. */
+.auth-form {
+  display: block;
+}
+.auth-form .list {
+  margin: 0;
+}
+.auth-form .field.stack input {
+  text-align: left;
+  padding: 6px 0 12px;
+}
+.auth-hint {
+  padding: 0 4px;
+}
+.auth-sent {
+  padding: 28px 20px 18px;
+}
+.auth-sent-ic {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.auth-sent-ic svg {
+  width: 28px;
+  height: 28px;
+}
+.invite-card {
+  padding: 18px;
+}

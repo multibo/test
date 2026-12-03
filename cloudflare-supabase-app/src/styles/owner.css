@@ -1,0 +1,20 @@
+/* Owner app (/owner/*) additions. Same tokens as styles.css. */
+
+.invite-share {
+  padding: 18px;
+}
+.invite-code {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fill-3);
+}
+.invite-code .num {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.composer .mini-btn {
+  align-self: center;
+}
